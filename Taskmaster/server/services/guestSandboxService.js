@@ -185,8 +185,8 @@ async function ensureGuestSandbox() {
       await bootstrapTenant(tenant._id);
       await seedDepartmentsForTenant(tenant._id);
 
+      // Only the guest tenant's own departments — never borrow another org's department.
       const creativeDept = await Department.findOne({ slug: 'creative', tenantId: tenant._id }).setOptions(BYPASS)
-        || await Department.findOne({ slug: 'creative' }).setOptions(BYPASS)
         || await Department.findOne({ slug: 'ops', tenantId: tenant._id }).setOptions(BYPASS);
 
       const user = await upsertGuestUser(User, {

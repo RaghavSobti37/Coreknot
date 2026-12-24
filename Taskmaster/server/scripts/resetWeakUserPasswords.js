@@ -49,6 +49,12 @@ async function main() {
     process.exit(1);
   }
 
+  if (useProd && !String(process.env.DEFAULT_SEED_PASSWORD || '').trim()) {
+    // The built-in dev default is committed to the repo and must never be set on production accounts.
+    console.error('Production run blocked. Set a private DEFAULT_SEED_PASSWORD and re-run.');
+    process.exit(1);
+  }
+
   const newPassword = getDefaultSeedPassword();
   const candidates = [...new Set([...WEAK_PASSWORDS, ...EXTRA_WEAK])];
   const dbName = getDbNameFromUri(uri);

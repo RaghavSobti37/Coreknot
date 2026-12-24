@@ -35,6 +35,10 @@ services:
       # Explicit prod-preview mode: PR previews may hit this API unless VITE_API_URL points to staging.
       - key: CORS_ALLOW_VERCEL_PREVIEWS
         value: "true"
+      # Required for previews on strict production: comma list of this project's preview host suffixes
+      # (e.g. "-<team-slug>.vercel.app"). Unset = no *.vercel.app origins are trusted with credentials.
+      - key: CORS_VERCEL_PREVIEW_SUFFIXES
+        sync: false
       - key: LOG_LEVEL
         value: warn
       - key: COREKNOT_LIGHTWEIGHT

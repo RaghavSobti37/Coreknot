@@ -3,7 +3,7 @@ const cookie = require('cookie');
 const jwt = require('jsonwebtoken');
 const { isAdminUser, isOpsUser } = require('../utils/departmentPermissions');
 const { COOKIE_NAME } = require('../utils/authCookie');
-const { isVercelAppOrigin, allowVercelPreviewOrigins } = require('../utils/vercelOrigins');
+const { isAllowedVercelPreviewOrigin, allowVercelPreviewOrigins } = require('../utils/vercelOrigins');
 const { loadAuthUser } = require('../utils/authUserLookup');
 const { resolveRequestUser } = require('../middleware/authMiddleware');
 
@@ -51,7 +51,7 @@ const initRealtime = (httpServer, corsAllowlist = new Set()) => {
     cors: {
       origin: (origin, callback) => {
         if (!origin || origins.includes(origin)) return callback(null, true);
-        if (allowVercelPreviews && isVercelAppOrigin(origin)) return callback(null, true);
+        if (allowVercelPreviews && isAllowedVercelPreviewOrigin(origin)) return callback(null, true);
         return callback(new Error('Not allowed by CORS'));
       },
       credentials: true,

@@ -47,7 +47,7 @@ const extractCell = (doc, key) => {
 exports.syncLeadToSheet = async (leadDoc) => {
   if (isCircuitOpen()) return;
   try {
-    const apiKey = process.env.HOLYSHEET_API_KEY || process.env.HOLY_SHEET_API_KEY || 'A4NWMO7Hr9zJGlf1epJAOGzp0mzBfLMH';
+    const apiKey = process.env.HOLYSHEET_API_KEY || process.env.HOLY_SHEET_API_KEY;
     if (!apiKey) return;
 
     const sheetName = 'All Data Backup';
@@ -110,7 +110,8 @@ exports.syncLeadToSheet = async (leadDoc) => {
 
 exports.syncUnsubscribeToSheet = async ({ email, name, campaignId, reason, unsubscribedAt }) => {
   try {
-    const apiKey = process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY || '3ALHde5tX9ZFocmCJ0GJdhqXSMEKgb9l';
+    const apiKey = process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY;
+    if (!apiKey) return;
     const sheetName = 'Sheet1';
 
     // Verify or initialize header row first
@@ -144,7 +145,8 @@ exports.syncUnsubscribeToSheet = async ({ email, name, campaignId, reason, unsub
 exports.syncAndCleanUnsubscribeSheet = async () => {
   try {
     const Lead = require('../models/Lead');
-    const apiKey = process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY || '3ALHde5tX9ZFocmCJ0GJdhqXSMEKgb9l';
+    const apiKey = process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY;
+    if (!apiKey) throw new Error('HOLYSHEET_UNSUBSCRIBED_API_KEY is not configured');
     const sheetName = 'Sheet1';
 
     // 1. Fetch all unsubscribed leads from local DB

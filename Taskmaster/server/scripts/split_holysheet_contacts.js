@@ -1,6 +1,10 @@
 const axios = require('axios');
 
-const API_KEY = process.env.HOLYSHEET_API_KEY || 'A4NWMO7Hr9zJGlf1epJAOGzp0mzBfLMH';
+const API_KEY = process.env.HOLYSHEET_API_KEY;
+if (!API_KEY) {
+  console.error('HOLYSHEET_API_KEY is not set');
+  process.exit(1);
+}
 const BASE_URL = 'https://holysheet.soneshjain.com/api/v1';
 
 // List of tabs you want to process.

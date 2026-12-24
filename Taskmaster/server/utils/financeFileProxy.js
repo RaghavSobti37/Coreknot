@@ -42,10 +42,19 @@ function guessContentType(fileName, explicitType) {
   return explicitType || 'application/octet-stream';
 }
 
+/** Types safe to render inline on the app origin; anything else (e.g. text/html, SVG) is a download. */
+const INLINE_SAFE_TYPES = new Set(['application/pdf', 'image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+
 function sendInlineFile(res, buffer, { contentType, fileName }) {
-  const type = guessContentType(fileName, contentType);
+  const guessed = String(guessContentType(fileName, contentType) || '').split(';')[0].trim().toLowerCase();
+  const inlineSafe = INLINE_SAFE_TYPES.has(guessed);
+  const type = inlineSafe ? guessed : 'application/octet-stream';
   res.setHeader('Content-Type', type);
-  res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(fileName || 'document')}"`);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader(
+    'Content-Disposition',
+    `${inlineSafe ? 'inline' : 'attachment'}; filename="${encodeURIComponent(fileName || 'document')}"`,
+  );
   res.setHeader('Cache-Control', 'private, max-age=300');
   res.removeHeader('X-Frame-Options');
   res.send(buffer);

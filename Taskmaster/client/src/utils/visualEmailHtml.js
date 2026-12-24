@@ -7,6 +7,16 @@ import {
   wrapPreviewDocument,
 } from './emailBlockSpacing.js';
 
+/**
+ * Untrusted HTML (pasted content, stored templates) is parsed in an inert document: unlike detached nodes of
+ * the live `document`, its elements never fire event handlers or load images (e.g. <img onerror>).
+ */
+let inertDocument = null;
+const createDetachedElement = (tag) => {
+  if (!inertDocument) inertDocument = document.implementation.createHTMLDocument('');
+  return inertDocument.createElement(tag);
+};
+
 /** Quill snow default: 3em per indent level */
 export const QUILL_INDENT_STEP_EM = 3;
 const INDENT_CLASS_RE = /\bql-indent-(\d+)\b/i;
@@ -71,7 +81,7 @@ const flattenAccidentalLists = (root) => {
 
     const replacement = document.createDocumentFragment();
     items.forEach((li) => {
-      const p = document.createElement('p');
+      const p = createDetachedElement('p');
       p.innerHTML = li.innerHTML;
       replacement.appendChild(p);
     });
@@ -96,7 +106,7 @@ const linkifyBareUrlsInElement = (root) => {
     let match = BARE_URL_RE.exec(text);
     while (match) {
       if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
-      const a = document.createElement('a');
+      const a = createDetachedElement('a');
       a.href = match[1];
       a.textContent = match[1];
       a.setAttribute('target', '_blank');
@@ -111,7 +121,7 @@ const linkifyBareUrlsInElement = (root) => {
 };
 
 const sanitizeInlineHtml = (innerHtml = '') => {
-  const wrap = document.createElement('div');
+  const wrap = createDetachedElement('div');
   wrap.innerHTML = innerHtml || '';
   wrap.querySelectorAll('*').forEach((el) => {
     const tag = el.tagName.toLowerCase();
@@ -137,7 +147,7 @@ const sanitizeInlineHtml = (innerHtml = '') => {
 
 const extractFormattedLineMap = (html = '') => {
   const map = new Map();
-  const root = document.createElement('div');
+  const root = createDetachedElement('div');
   root.innerHTML = html || '';
   removeJunkNodes(root);
   flattenRedundantWrappers(root);
@@ -153,7 +163,7 @@ const extractFormattedLineMap = (html = '') => {
     const text = block.textContent || '';
     if (/<br\s*\/?>/i.test(inner)) {
       inner.split(/<br\s*\/?>/i).forEach((part, idx) => {
-        const tmp = document.createElement('div');
+        const tmp = createDetachedElement('div');
         tmp.innerHTML = part;
         register(part, tmp.textContent || text.split('\n')[idx] || '');
       });
@@ -180,7 +190,7 @@ const formattedLineHtml = (line, formatMap) => {
     }
   }
   if (!html) html = escapeHtmlText(trimmed);
-  const wrap = document.createElement('div');
+  const wrap = createDetachedElement('div');
   wrap.innerHTML = html;
   linkifyBareUrlsInElement(wrap);
   return wrap.innerHTML;
@@ -208,9 +218,9 @@ export function buildVisualPasteHtml(plainText = '', html = '') {
     const nonEmpty = rawLines.filter((l) => normalizeLineForMatch(l));
 
     if (nonEmpty.length > 1 && nonEmpty.every(isBulletLine)) {
-      const ul = document.createElement('ul');
+      const ul = createDetachedElement('ul');
       nonEmpty.forEach((line) => {
-        const li = document.createElement('li');
+        const li = createDetachedElement('li');
         li.innerHTML = formattedLineHtml(stripBulletPrefix(line), formatMap);
         ul.appendChild(li);
       });
@@ -223,12 +233,12 @@ export function buildVisualPasteHtml(plainText = '', html = '') {
       .filter((part, idx, arr) => part || (idx > 0 && idx < arr.length - 1));
     if (!parts.length) return;
 
-    const p = document.createElement('p');
+    const p = createDetachedElement('p');
     p.innerHTML = parts.join('<br>');
     chunks.push(p.outerHTML);
   });
 
-  const root = document.createElement('div');
+  const root = createDetachedElement('div');
   root.innerHTML = chunks.join('');
   root.querySelectorAll(BLOCK_SELECTOR).forEach(stripForeignBlockAttrs);
   stripTabChars(root);
@@ -237,7 +247,7 @@ export function buildVisualPasteHtml(plainText = '', html = '') {
 
 const sanitizeHtmlOnlyPaste = (html = '') => {
   if (!html?.trim() || typeof document === 'undefined') return html || '';
-  const root = document.createElement('div');
+  const root = createDetachedElement('div');
   root.innerHTML = html;
   removeJunkNodes(root);
   flattenRedundantWrappers(root);
@@ -287,7 +297,7 @@ const flattenRedundantWrappers = (root) => {
 
 const convertBlockquotesToParagraphs = (root) => {
   root.querySelectorAll('blockquote').forEach((bq) => {
-    const p = document.createElement('p');
+    const p = createDetachedElement('p');
     p.innerHTML = bq.innerHTML;
     bq.replaceWith(p);
   });
@@ -296,7 +306,7 @@ const convertBlockquotesToParagraphs = (root) => {
 const convertTextDivsToParagraphs = (root) => {
   root.querySelectorAll('div').forEach((div) => {
     if (hasListOrTable(div)) return;
-    const p = document.createElement('p');
+    const p = createDetachedElement('p');
     while (div.firstChild) p.appendChild(div.firstChild);
     div.replaceWith(p);
   });
@@ -488,7 +498,7 @@ export function repairIndentDrift(html) {
   if (!html?.trim() || typeof document === 'undefined') return html || '';
   if (!INDENT_DRIFT_RE.test(html)) return html;
 
-  const wrap = document.createElement('div');
+  const wrap = createDetachedElement('div');
   wrap.innerHTML = html;
 
   wrap.querySelectorAll(BLOCK_SELECTOR).forEach((el) => {
@@ -508,7 +518,7 @@ export function repairIndentDrift(html) {
 export function canonicalizeVisualMailHtml(html) {
   if (!html?.trim() || typeof document === 'undefined') return html || '';
 
-  const wrap = document.createElement('div');
+  const wrap = createDetachedElement('div');
   wrap.innerHTML = html;
 
   flattenAccidentalLists(wrap);
@@ -533,7 +543,7 @@ export function inlineQuillIndentsInHtml(html) {
 /** Strip hardcoded text colors from server shell so preview theme controls readability. */
 function stripHardcodedTextColors(html) {
   if (!html?.trim() || typeof document === 'undefined') return html;
-  const root = document.createElement('div');
+  const root = createDetachedElement('div');
   root.innerHTML = html;
   root.querySelectorAll('[style]').forEach((el) => {
     const next = (el.getAttribute('style') || '')

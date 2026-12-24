@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
-const { getTenantId } = require('../utils/tenantContext');
+const { getTenantId, tenantStorage } = require('../utils/tenantContext');
+
+/** True when an authenticated request runs without any org (see authMiddleware authContext). */
+const isTenantlessRequest = () => Boolean(tenantStorage?.getStore?.()?.tenantless);
 const { tenantIdFilter } = require('../utils/mongoId');
 
 module.exports = function tenantPlugin(schema, options = {}) {
@@ -63,8 +66,17 @@ module.exports = function tenantPlugin(schema, options = {}) {
   });
 
   // ponytail: merge tenant via $and — mongoose .where(tenant $or) overwrites an existing filter $or
-  const mergeTenantIntoQuery = (query, tenantId) => {
-    const tenantMatch = tenantIdFilter(tenantId);
+  const mergeTenantIntoQuery = (query, tenantId) => mergeFilterIntoQuery(query, tenantIdFilter(tenantId));
+
+  /** Tenantless (no-org) sessions: rows without a tenant only; for User, only the caller's own record. */
+  const tenantlessFilter = () => {
+    const filter = tenantIdFilter(null);
+    if (!options.allowMissingTenant) return filter;
+    const userId = tenantStorage?.getStore?.()?.userId;
+    return userId ? { ...filter, _id: userId } : filter;
+  };
+
+  const mergeFilterIntoQuery = (query, tenantMatch) => {
     const current = query.getFilter();
     if (!current || Object.keys(current).length === 0) {
       query.setQuery(tenantMatch);
@@ -85,6 +97,9 @@ module.exports = function tenantPlugin(schema, options = {}) {
     const tenantId = (this.options && this.options.tenantId) || getTenantId();
     if (tenantId) {
       mergeTenantIntoQuery(this, tenantId);
+    } else if (isTenantlessRequest()) {
+      // Fail closed: an authenticated user without an org never gets an unscoped (cross-tenant) query.
+      mergeFilterIntoQuery(this, tenantlessFilter());
     }
   };
 
@@ -116,7 +131,14 @@ module.exports = function tenantPlugin(schema, options = {}) {
     }
 
     const tenantId = (this.options && this.options.tenantId) || getTenantId();
-    if (!tenantId) return;
+    if (!tenantId) {
+      if (isTenantlessRequest()) {
+        const match = tenantlessFilter();
+        if (match._id) match._id = new mongoose.Types.ObjectId(String(match._id));
+        this.pipeline().unshift({ $match: match });
+      }
+      return;
+    }
 
     const pipeline = this.pipeline();
     const tenantMatch = { $match: tenantIdFilter(tenantId) };

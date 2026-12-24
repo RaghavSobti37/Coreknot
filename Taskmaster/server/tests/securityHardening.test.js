@@ -29,11 +29,11 @@ describe('security hardening', () => {
       expect(meta.userId).toBe('abc123');
     });
 
-    it('skips auth for UploadThing callbacks', async () => {
+    it('does not let a client-supplied uploadthing-hook header skip auth', async () => {
+      resolveRequestUser.mockResolvedValue({ user: null });
       const req = { headers: { 'uploadthing-hook': 'callback' } };
-      const meta = await requireAuthenticatedUpload(req);
-      expect(meta.userId).toBe('uploadthing-callback');
-      expect(resolveRequestUser).not.toHaveBeenCalled();
+      await expect(requireAuthenticatedUpload(req)).rejects.toThrow(/Unauthorized/);
+      expect(resolveRequestUser).toHaveBeenCalled();
     });
   });
 

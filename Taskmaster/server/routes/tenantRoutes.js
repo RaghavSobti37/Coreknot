@@ -303,6 +303,11 @@ router.post(
     if (String(req.tenantId) !== String(tenantId)) {
       return res.status(403).json({ error: 'Not authorized for this organization' });
     }
+    // The shared guest sandbox is open to anonymous visitors — it must not send invite emails.
+    const { GUEST_EMAIL } = require('../services/guestSandboxService');
+    if (String(req.user?.email || '').toLowerCase() === GUEST_EMAIL) {
+      return res.status(403).json({ error: 'Invites are disabled in the guest sandbox' });
+    }
     const membership = await getMembership(req.user._id, tenantId);
     const canInvite = membership && ['owner', 'admin'].includes(membership.role);
     if (!canInvite && !isAdminUser(req.user)) {

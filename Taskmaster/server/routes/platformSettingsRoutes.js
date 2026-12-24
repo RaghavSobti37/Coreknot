@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { protect, requirePageAccess } = require('../middleware/authMiddleware');
+const { protect, requirePageAccess, requirePlatformAdmin } = require('../middleware/authMiddleware');
 const platformSettingsService = require('../services/platformSettingsService');
 const logger = require('../utils/logger');
 const { auditSensitiveMutation } = require('../services/securityAuditService');
@@ -15,7 +15,8 @@ router.get('/exclusions', protect, async (req, res) => {
   }
 });
 
-router.use(protect, adminAccess);
+// Platform settings are a global singleton (incl. rootAdminUserIds) — org admins must never edit them.
+router.use(protect, adminAccess, requirePlatformAdmin);
 
 router.get('/', async (req, res) => {
   try {

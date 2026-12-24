@@ -11,11 +11,21 @@ const isClerkConfigured = () => {
   return Boolean(key && key !== MOCK_SECRET);
 };
 
-const primaryClerkEmail = (clerkUser) => {
+const primaryClerkEmailEntry = (clerkUser) => {
   const addresses = clerkUser?.emailAddresses || [];
   const primaryId = clerkUser?.primaryEmailAddressId;
-  const primary = addresses.find((entry) => entry.id === primaryId) || addresses[0];
+  return addresses.find((entry) => entry.id === primaryId) || addresses[0] || null;
+};
+
+const primaryClerkEmail = (clerkUser) => {
+  const primary = primaryClerkEmailEntry(clerkUser);
   return primary?.emailAddress?.toLowerCase?.().trim() || null;
+};
+
+/** CoreKnot links Clerk sessions to users by email, so an explicitly unverified address is rejected. */
+const isPrimaryClerkEmailUnverified = (clerkUser) => {
+  const status = primaryClerkEmailEntry(clerkUser)?.verification?.status;
+  return Boolean(status) && status !== 'verified';
 };
 
 const resolveClerkDisplayName = (clerkUser, email) => {
@@ -62,6 +72,7 @@ const verifyClerkSessionToken = async (token) => {
     const clerkUser = await clerkClient.users.getUser(verified.sub);
     const email = primaryClerkEmail(clerkUser);
     if (!email) return null;
+    if (isPrimaryClerkEmailUnverified(clerkUser)) return null;
     return {
       clerkUserId: verified.sub,
       email,

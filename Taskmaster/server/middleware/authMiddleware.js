@@ -61,13 +61,19 @@ const applySessionTenant = async (req, user, decoded = null) => {
   return { tenantId: user.tenantId || null, needsTenantSelection: false };
 };
 
-const authContext = (req, user, tenantId) => ({
-  tenantId: tenantId || user.tenantId,
-  userId: user._id?.toString?.() || user._id,
-  traceId: req.traceId || getTraceId(),
-});
-
 const { isRootAdminUser } = require('../../shared/platformUserIds');
+
+const authContext = (req, user, tenantId) => {
+  const effectiveTenantId = tenantId || user.tenantId;
+  return {
+    tenantId: effectiveTenantId,
+    userId: user._id?.toString?.() || user._id,
+    traceId: req.traceId || getTraceId(),
+    // Security: an authenticated user with no org must never get unscoped (cross-tenant) queries.
+    // tenantPlugin narrows reads to tenantless rows when this flag is set. Platform root admins keep global scope.
+    tenantless: !effectiveTenantId && !isRootAdminUser(user),
+  };
+};
 const {
   isAdminUser,
   isOpsUser,

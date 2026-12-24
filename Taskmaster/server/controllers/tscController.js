@@ -1,3 +1,4 @@
+const path = require('path');
 const OutsourcedRecord = require('../models/OutsourcedRecord');
 const BookedCall = require('../models/BookedCall');
 const NewsletterSubscriber = require('../models/NewsletterSubscriber');
@@ -160,6 +161,16 @@ exports.getTscStats = async (req, res) => {
   }
 };
 
+/** Only files this route wrote to uploads/ (tsc-*) may be read or deleted — never a client-chosen path. */
+const TSC_UPLOAD_DIR = path.resolve('uploads');
+const resolveTscUploadPath = (candidate) => {
+  if (typeof candidate !== 'string' || !candidate.trim()) return null;
+  const resolved = path.resolve(candidate);
+  if (path.dirname(resolved) !== TSC_UPLOAD_DIR) return null;
+  if (!path.basename(resolved).startsWith('tsc-')) return null;
+  return resolved;
+};
+
 exports.uploadTscFile = async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
 
@@ -189,7 +200,8 @@ exports.uploadTscFile = async (req, res) => {
 };
 
 exports.importTscData = async (req, res) => {
-  const { mapping, tempPath, filename } = req.body;
+  const { mapping, filename } = req.body;
+  const tempPath = resolveTscUploadPath(req.body.tempPath);
   if (!tempPath || !fs.existsSync(tempPath)) {
     return res.status(400).json({ error: 'Temporary file not found' });
   }

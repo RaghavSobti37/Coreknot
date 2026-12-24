@@ -662,7 +662,7 @@ const extractCell = <span class="cstat-no" title="statement not covered" ><span 
 <span class="cstat-no" title="statement not covered" >exports.syncLeadToSheet = <span class="fstat-no" title="function not covered" >as</span>ync (leadDoc) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  if (isCircuitOpen()) <span class="cstat-no" title="statement not covered" >return;</span></span>
 <span class="cstat-no" title="statement not covered" >  try {</span>
-    const apiKey = <span class="cstat-no" title="statement not covered" >process.env.HOLYSHEET_API_KEY || process.env.HOLY_SHEET_API_KEY || 'A4NWMO7Hr9zJGlf1epJAOGzp0mzBfLMH';</span>
+    const apiKey = <span class="cstat-no" title="statement not covered" >process.env.HOLYSHEET_API_KEY || process.env.HOLY_SHEET_API_KEY || 'REDACTED';</span>
 <span class="cstat-no" title="statement not covered" >    if (!apiKey) <span class="cstat-no" title="statement not covered" >return;</span></span>
 &nbsp;
     const sheetName = <span class="cstat-no" title="statement not covered" >'All Data Backup';</span>
@@ -725,7 +725,7 @@ const extractCell = <span class="cstat-no" title="statement not covered" ><span 
 &nbsp;
 <span class="cstat-no" title="statement not covered" >exports.syncUnsubscribeToSheet = <span class="fstat-no" title="function not covered" >as</span>ync ({ email, name, campaignId, reason, unsubscribedAt }) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  try {</span>
-    const apiKey = <span class="cstat-no" title="statement not covered" >process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY || '3ALHde5tX9ZFocmCJ0GJdhqXSMEKgb9l';</span>
+    const apiKey = <span class="cstat-no" title="statement not covered" >process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY || 'REDACTED';</span>
     const sheetName = <span class="cstat-no" title="statement not covered" >'Sheet1';</span>
 &nbsp;
     // Verify or initialize header row first
@@ -759,7 +759,7 @@ const extractCell = <span class="cstat-no" title="statement not covered" ><span 
 <span class="cstat-no" title="statement not covered" >exports.syncAndCleanUnsubscribeSheet = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  try {</span>
     const Lead = <span class="cstat-no" title="statement not covered" >require('../models/Lead');</span>
-    const apiKey = <span class="cstat-no" title="statement not covered" >process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY || '3ALHde5tX9ZFocmCJ0GJdhqXSMEKgb9l';</span>
+    const apiKey = <span class="cstat-no" title="statement not covered" >process.env.HOLYSHEET_UNSUBSCRIBED_API_KEY || 'REDACTED';</span>
     const sheetName = <span class="cstat-no" title="statement not covered" >'Sheet1';</span>
 &nbsp;
     // 1. Fetch all unsubscribed leads from local DB

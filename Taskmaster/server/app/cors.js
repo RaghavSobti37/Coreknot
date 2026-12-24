@@ -1,6 +1,6 @@
 const cors = require('cors');
 const { config } = require('../config');
-const { isVercelAppOrigin, allowVercelPreviewOrigins } = require('../utils/vercelOrigins');
+const { isAllowedVercelPreviewOrigin, allowVercelPreviewOrigins } = require('../utils/vercelOrigins');
 
 const DEFAULT_ALLOWED_ORIGINS = [
   'http://localhost:5173',
@@ -36,7 +36,7 @@ const corsOptions = {
     if (!origin) return callback(null, true);
     if (corsAllowlist.has(origin)) return callback(null, true);
     if (isLocalDevOrigin(origin)) return callback(null, true);
-    if (allowVercelPreviews && isVercelAppOrigin(origin)) return callback(null, true);
+    if (allowVercelPreviews && isAllowedVercelPreviewOrigin(origin)) return callback(null, true);
     return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,

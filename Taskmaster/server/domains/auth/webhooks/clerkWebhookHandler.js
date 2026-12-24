@@ -47,6 +47,9 @@ const primaryEmail = (clerkUser = {}) => {
   const addresses = clerkUser.data?.email_addresses || clerkUser.email_addresses || [];
   const primaryId = clerkUser.data?.primary_email_address_id || clerkUser.primary_email_address_id;
   const primary = addresses.find((e) => e.id === primaryId) || addresses[0];
+  // Users are linked by email: ignore an address Clerk explicitly reports as unverified.
+  const status = primary?.verification?.status;
+  if (status && status !== 'verified') return null;
   return primary?.email_address?.toLowerCase?.().trim() || null;
 };
 

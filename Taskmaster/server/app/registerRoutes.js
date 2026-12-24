@@ -93,9 +93,21 @@ function registerRoutes(app) {
     if (needsProbe) {
       try {
         const { getAdminSystemHealth } = require('../services/systemHealthProbeService');
+        // Public endpoint: only a platform admin may force fresh probes (avoids unauthenticated probe floods).
+        let bypassCache = false;
+        if (req.query.refresh === '1') {
+          const { resolveRequestUser } = require('../middleware/authMiddleware');
+          const { isRootAdminUser } = require('../../shared/platformUserIds');
+          try {
+            const { user } = await resolveRequestUser(req);
+            bypassCache = Boolean(user && isRootAdminUser(user));
+          } catch {
+            bypassCache = false;
+          }
+        }
         probe = await getAdminSystemHealth({
           forceFullProbes: true,
-          bypassCache: req.query.refresh === '1',
+          bypassCache,
         });
       } catch {
         probe = null;

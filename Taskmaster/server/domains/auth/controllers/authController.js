@@ -17,7 +17,7 @@ const { validatePasswordStrength } = require('../../../utils/passwordValidation'
 const { normalizePasswordInput, passwordCandidatesForCompare } = require('../../../utils/passwordAuth');
 const { normalizePersonName } = require('../../../utils/sanitizer');
 const { attachProfileCompletion } = require('../../../utils/profileCompleteness');
-const { getDefaultSeedPassword } = require('../../../utils/defaultPassword');
+const { getKnownDefaultPasswords } = require('../../../utils/defaultPassword');
 const { sendSystemEmail } = require('../../../utils/sendSystemEmail');
 const { apiError } = require('../../../utils/apiResponse');
 const { captureEvent: capturePostHogEvent, identifyServerUser } = require('../../../utils/posthog');
@@ -338,7 +338,14 @@ exports.login = async (req, res) => {
           return apiError(res, 'Invalid MFA code', 401);
         }
       }
-      const stillOnDefaultPassword = await user.comparePassword(getDefaultSeedPassword());
+      let stillOnDefaultPassword = false;
+      for (const knownDefault of getKnownDefaultPasswords()) {
+        // eslint-disable-next-line no-await-in-loop
+        if (await user.comparePassword(knownDefault)) {
+          stillOnDefaultPassword = true;
+          break;
+        }
+      }
       const seededWithoutPasswordChange = user.mustChangePassword === false;
       const shouldFlagDefaultPassword = stillOnDefaultPassword
         && !seededWithoutPasswordChange
@@ -380,7 +387,11 @@ exports.googleLogin = async (req, res) => {
       idToken: tokenId,
       audience: process.env.GOOGLE_CLIENT_ID,
     });
-    const { name, email, picture, sub: googleId } = ticket.getPayload();
+    const { name, email, picture, sub: googleId, email_verified: emailVerified } = ticket.getPayload();
+    // Accounts are linked by email, so only trust addresses Google has verified.
+    if (!email || emailVerified === false) {
+      return apiError(res, 'Google account email is not verified', 403);
+    }
     const emailLower = email.toLowerCase().trim();
 
     const registrationCheck = isRegistrationAllowed(emailLower);
@@ -394,7 +405,7 @@ exports.googleLogin = async (req, res) => {
       user = await User.create({
         name,
         email: emailLower,
-        password: Math.random().toString(36).slice(-8),
+        password: crypto.randomBytes(32).toString('hex'),
         avatar: picture,
         googleId,
       });
@@ -647,14 +658,40 @@ exports.changeRequiredPassword = async (req, res) => {
   }
 };
 
-exports.googleAuthRedirect = (req, res) => {
+const GOOGLE_LINK_STATE_PREFIX = 'link_';
+
+/** Signed state for "link Google account" — binds the callback to the signed-in user, not a client-chosen id. */
+const signGoogleLinkState = (userId) => `${GOOGLE_LINK_STATE_PREFIX}${jwt.sign(
+  { id: String(userId), purpose: 'google_link' },
+  process.env.JWT_SECRET,
+  { expiresIn: '10m' },
+)}`;
+
+const verifyGoogleLinkState = (state) => {
+  try {
+    const decoded = jwt.verify(String(state).slice(GOOGLE_LINK_STATE_PREFIX.length), process.env.JWT_SECRET);
+    return decoded?.purpose === 'google_link' && decoded.id ? decoded.id : null;
+  } catch {
+    return null;
+  }
+};
+
+exports.googleAuthRedirect = async (req, res) => {
   if (isClerkProductionAuth()) {
     return res.redirect(`${resolveAuthFrontendUrl()}/login`);
   }
   if (req.headers['user-agent'] && req.headers['user-agent'].toLowerCase().includes('axios')) {
     return res.status(401).json({ error: 'Unauthorized API access' });
   }
-  const { state } = req.query;
+  let { state } = req.query;
+  if (typeof state === 'string' && state.startsWith(GOOGLE_LINK_STATE_PREFIX)) {
+    const { resolveRequestUser } = require('../../../middleware/authMiddleware');
+    const { user } = await resolveRequestUser(req);
+    if (!user) return res.redirect(`${resolveAuthFrontendUrl()}/login`);
+    state = signGoogleLinkState(user._id);
+  } else if (typeof state !== 'string') {
+    state = undefined;
+  }
   const redirectUri = resolveGoogleRedirectUri(req);
   const client = createOAuth2Client(redirectUri);
   const scopes = [
@@ -691,8 +728,11 @@ exports.googleAuthCallback = async (req, res) => {
     const emailLower = email.toLowerCase().trim();
     const domain = emailLower.split('@')[1];
 
-    if (state && state.startsWith('link_')) {
-      const userId = state.split('_')[1];
+    if (typeof state === 'string' && state.startsWith(GOOGLE_LINK_STATE_PREFIX)) {
+      const userId = verifyGoogleLinkState(state);
+      if (!userId) {
+        return res.redirect(`${resolveAuthFrontendUrl()}/login?error=auth_failed`);
+      }
       const user = await User.findById(userId);
       if (user) {
         const exists = user.googleAccounts.some((acc) => acc.email.toLowerCase() === emailLower);

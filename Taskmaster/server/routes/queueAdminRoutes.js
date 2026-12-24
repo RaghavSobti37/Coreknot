@@ -1,7 +1,8 @@
 const express = require('express');
-const { protect, requirePageAccess } = require('../middleware/authMiddleware');
+const { protect, requirePlatformAdmin } = require('../middleware/authMiddleware');
 
-const scriptsAccess = requirePageAccess('admin_scripts');
+// BullMQ queues are shared by every tenant — same platform-admin gate as /api/admin/scripts.
+const scriptsAccess = requirePlatformAdmin;
 const { getQueueAdminSnapshot, cleanFailedJobs } = require('../services/queueAdminService');
 
 const router = express.Router();
