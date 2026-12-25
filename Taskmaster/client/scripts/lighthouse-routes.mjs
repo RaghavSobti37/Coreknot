@@ -14,7 +14,8 @@ export const PUBLIC_ROUTES = [
   { path: '/oauth/meta/callback', name: 'Meta OAuth callback' },
   { path: '/privacy', name: 'Privacy policy' },
   { path: '/userdata', name: 'User data deletion' },
-  { path: '/unsubscribe', name: 'Unsubscribe' },
+  // /unsubscribe is omitted: it immediately redirects to the external Auto Mailer site,
+  // so Lighthouse has no page of ours to score (it returns null scores and fails the gate).
 ];
 
 /** Requires authenticated session (cookie). Redirects to /login without auth. */

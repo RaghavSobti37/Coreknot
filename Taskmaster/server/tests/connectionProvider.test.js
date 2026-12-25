@@ -41,7 +41,12 @@ describe('SpotifyProvider syncAnalytics', () => {
     const axios = require('axios');
     const spotifyTokenManager = require('../domains/artists/services/spotifyTokenManager');
 
+    const prevId = process.env.SPOTIFY_CLIENT_ID;
+    const prevSecret = process.env.SPOTIFY_CLIENT_SECRET;
+    process.env.SPOTIFY_CLIENT_ID = 'test-client-id';
+    process.env.SPOTIFY_CLIENT_SECRET = 'test-client-secret';
     const tokenSpy = jest.spyOn(spotifyTokenManager, 'getSpotifyAccessToken').mockResolvedValue('test-token');
+    const postSpy = jest.spyOn(axios, 'post').mockResolvedValue({ data: { access_token: 'test-token' } });
     const axiosSpy = jest.spyOn(axios, 'get').mockResolvedValue({
       data: {
         name: 'Test Artist',
@@ -65,7 +70,10 @@ describe('SpotifyProvider syncAnalytics', () => {
     expect(result.metrics.popularity).toBe(72);
 
     tokenSpy.mockRestore();
+    postSpy.mockRestore();
     axiosSpy.mockRestore();
+    if (prevId === undefined) delete process.env.SPOTIFY_CLIENT_ID; else process.env.SPOTIFY_CLIENT_ID = prevId;
+    if (prevSecret === undefined) delete process.env.SPOTIFY_CLIENT_SECRET; else process.env.SPOTIFY_CLIENT_SECRET = prevSecret;
   });
 });
 

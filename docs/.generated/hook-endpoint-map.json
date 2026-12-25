@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-08",
+  "generatedAt": "2026-12-25",
   "hooks": {
     "useAcceptArtistMembership": {
       "files": [
@@ -1359,6 +1359,7 @@
         {
           "file": "Taskmaster/client/src/contexts/AuthContext.jsx",
           "endpoints": [
+            "/api/auth/guest",
             "/api/auth/logout"
           ],
           "network": true
@@ -1591,6 +1592,7 @@
         "/api/auth/change-required-password",
         "/api/auth/clerk-establish",
         "/api/auth/google?state=link_${user?._id}",
+        "/api/auth/guest",
         "/api/auth/logout",
         "/api/auth/sessions",
         "/api/auth/sessions/${jti}",
