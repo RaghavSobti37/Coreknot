@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-28",
   "hooks": {
     "useAcceptArtistMembership": {
       "files": [
@@ -44,6 +44,39 @@
         "/api/logs/${id}",
         "/api/logs/activity-grid",
         "/api/users/directory?limit=1000"
+      ],
+      "network": true
+    },
+    "useAddTechRiderVersion": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
       ],
       "network": true
     },
@@ -2738,6 +2771,39 @@
       ],
       "network": true
     },
+    "useCreateShow": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
     "useCreateTeam": {
       "files": [
         {
@@ -3420,6 +3486,39 @@
       ],
       "network": true
     },
+    "useDeleteShow": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
     "useDeleteTask": {
       "files": [
         {
@@ -3524,6 +3623,39 @@
         "/api/departments/${id}",
         "/api/departments/public",
         "/api/departments/team/monthly-report"
+      ],
+      "network": true
+    },
+    "useDisableLogisticsLink": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
       ],
       "network": true
     },
@@ -3793,6 +3925,39 @@
       ],
       "endpoints": [
         "/api/customization/dashboard/preset"
+      ],
+      "network": true
+    },
+    "useIssueLogisticsLink": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
       ],
       "network": true
     },
@@ -5065,6 +5230,83 @@
       ],
       "network": true
     },
+    "useSaveItinerary": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useSaveShowBrandGuide": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useSaver": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/pages/shows/ShowDetail.jsx",
+          "endpoints": [],
+          "network": false
+        }
+      ],
+      "endpoints": [],
+      "network": false
+    },
     "useSchedule": {
       "files": [
         {
@@ -5211,6 +5453,138 @@
       "endpoints": [
         "/api/customization/shortcuts",
         "/api/customization/shortcuts/reset"
+      ],
+      "network": true
+    },
+    "useShow": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useShowBrandGuides": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useShows": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useShowsMeta": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
       ],
       "network": true
     },
@@ -6433,6 +6807,105 @@
         "/api/projects/workspaces",
         "/api/projects/workspaces/${encodeURIComponent(name)}",
         "/api/projects/workspaces/${group.name}"
+      ],
+      "network": true
+    },
+    "useUpdateShow": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useUpdateShowLogistics": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
+      ],
+      "network": true
+    },
+    "useUpdateShowStep": {
+      "files": [
+        {
+          "file": "Taskmaster/client/src/hooks/queries/shows.js",
+          "endpoints": [
+            "/api/shows",
+            "/api/shows/${id}",
+            "/api/shows/${id}/itinerary",
+            "/api/shows/${id}/logistics",
+            "/api/shows/${id}/logistics-link",
+            "/api/shows/${id}/steps/${stepKey}",
+            "/api/shows/${id}/tech-rider",
+            "/api/shows/brand-guides",
+            "/api/shows/brand-guides/${brand}",
+            "/api/shows/meta"
+          ],
+          "network": true
+        }
+      ],
+      "endpoints": [
+        "/api/shows",
+        "/api/shows/${id}",
+        "/api/shows/${id}/itinerary",
+        "/api/shows/${id}/logistics",
+        "/api/shows/${id}/logistics-link",
+        "/api/shows/${id}/steps/${stepKey}",
+        "/api/shows/${id}/tech-rider",
+        "/api/shows/brand-guides",
+        "/api/shows/brand-guides/${brand}",
+        "/api/shows/meta"
       ],
       "network": true
     },

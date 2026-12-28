@@ -1,7 +1,7 @@
 # CoreKnot — Master Reference
 
 > **Canonical product bible.** Every routed page, APIs, hooks, exports, and access rules.  
-> **Product:** CoreKnot · **Repo:** `coreknot/Taskmaster` · **Version:** 1.0.8-beta.3 · **Compiled:** 2026-12-25
+> **Product:** CoreKnot · **Repo:** `coreknot/Taskmaster` · **Version:** 1.0.8-beta.3 · **Compiled:** 2026-12-28
 
 ---
 
@@ -190,7 +190,7 @@ Clerk org switcher stays **hidden**; org selection is app-level (not Clerk organ
 
 ## 3. Page catalog by domain
 
-_Total page files: 144. Each entry lists route, exports, hooks, components, and explicit API paths._
+_Total page files: 149. Each entry lists route, exports, hooks, components, and explicit API paths._
 
 
 ### Authentication & legal
@@ -774,7 +774,7 @@ _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskma
 | --- | --- |
 | **Route(s)** | /management?tab=finance|announcements|documents|artists |
 | **Default export** | `function` |
-| **Lines** | 21 |
+| **Lines** | 23 |
 
 _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
 #### `Taskmaster/client/src/pages/management/AnnouncementsPage.jsx`
@@ -1452,7 +1452,7 @@ _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskma
 | --- | --- |
 | **Route(s)** | /admin/users |
 | **Default export** | `AdminUsers` |
-| **Lines** | 565 |
+| **Lines** | 566 |
 | **Hooks** | `useAuth`, `useCRMStats`, `useCallback`, `useConfirm`, `useCreateUser`, `useDataHubFolders`, `useDeferredQueryEnabled`, `useDeleteUser`, `useDepartments`, `useEffect`, `useMailStats`, `useMemo`, `usePlatformExclusions`, `useState`, `useUpdateUser`, `useUserDirectory` |
 | **Data hooks** | `useAuth` → /api/artists/${artistId}, /api/artists/${artistId}/claim, /api/artists/${artistId}/members · `useCRMStats` → /api/crm/artist/import-sheets, /api/crm/config, /api/crm/export?${params.toString()} · `useConfirm` → /api/contacts, /api/contacts/${editingContact._id}, /api/contacts/${id} · `useCreateUser` → /api/admin/platform-settings/exclusions, /api/departments/users/${userId}, /api/teams · `useDeferredQueryEnabled` → /api/admin/media-contacts, /api/admin/media-contacts/filters, /api/admin/platform-settings · `useDeleteUser` → /api/admin/platform-settings/exclusions, /api/departments/users/${userId}, /api/teams · `useDepartments` → /api/departments, /api/departments/${departmentId}/monthly-report, /api/departments/${id} · `useMailStats` → /api/mail/stats · `usePlatformExclusions` → /api/admin/platform-settings/exclusions, /api/departments/users/${userId}, /api/teams · `useUpdateUser` → /api/admin/platform-settings/exclusions, /api/departments/users/${userId}, /api/teams · `useUserDirectory` → /api/admin/platform-settings, /api/assets, /api/contacts |
 | **Key components** | `AdminBulkActionBar`, `AdminUserGridCard`, `ClerkDashboardUsersButton`, `CreateUserModal`, `MonthlyReportPanel`, `PagePermissionsEditor`, `UserDeleteAction` |
@@ -1931,6 +1931,59 @@ _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskma
 
 - `/api/invites/${token}`
 - `/api/invites/${token}/accept`
+#### `Taskmaster/client/src/pages/shows/BrandGuidesPanel.jsx`
+
+| Field | Value |
+| --- | --- |
+| **Route(s)** | _embedded tab / child route_ |
+| **Default export** | `function` |
+| **Lines** | 88 |
+| **Hooks** | `useEffect`, `useSaveShowBrandGuide`, `useShowBrandGuides`, `useState` |
+| **Data hooks** | `useSaveShowBrandGuide` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useShowBrandGuides` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary |
+
+_No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
+#### `Taskmaster/client/src/pages/shows/ShowDetail.jsx`
+
+| Field | Value |
+| --- | --- |
+| **Route(s)** | _embedded tab / child route_ |
+| **Default export** | `function` |
+| **Lines** | 489 |
+| **Hooks** | `useAddTechRiderVersion`, `useConfirm`, `useDeleteShow`, `useDisableLogisticsLink`, `useEffect`, `useIssueLogisticsLink`, `useSaveItinerary`, `useSaver`, `useShow`, `useShowsMeta`, `useState`, `useUpdateShow`, `useUpdateShowLogistics`, `useUpdateShowStep`, `useUserDirectory` |
+| **Data hooks** | `useAddTechRiderVersion` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useConfirm` → /api/contacts, /api/contacts/${editingContact._id}, /api/contacts/${id} · `useDeleteShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useDisableLogisticsLink` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useIssueLogisticsLink` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useSaveItinerary` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useShowsMeta` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUpdateShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUpdateShowLogistics` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUpdateShowStep` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUserDirectory` → /api/admin/platform-settings, /api/assets, /api/contacts |
+
+_No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
+#### `Taskmaster/client/src/pages/shows/showLabels.js`
+
+| Field | Value |
+| --- | --- |
+| **Route(s)** | _embedded tab / child route_ |
+| **Default export** | `—` |
+| **Lines** | 72 |
+| **Named exports** | `STATUS_LABELS`, `STATUS_BADGE`, `STEP_STATUS_LABELS`, `LOGISTICS_LABELS`, `POST_SHOW_LABELS`, `BRAND_LABELS`, `apiErrorMessage`, `toDateInput`, `formatMoney` |
+
+_No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
+#### `Taskmaster/client/src/pages/shows/ShowLogisticsPublicPage.jsx`
+
+| Field | Value |
+| --- | --- |
+| **Route(s)** | _embedded tab / child route_ |
+| **Default export** | `function` |
+| **Lines** | 148 |
+| **Hooks** | `useEffect`, `useParams`, `useState` |
+
+_No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
+#### `Taskmaster/client/src/pages/shows/ShowsPage.jsx`
+
+| Field | Value |
+| --- | --- |
+| **Route(s)** | _embedded tab / child route_ |
+| **Default export** | `function` |
+| **Lines** | 192 |
+| **Hooks** | `useCreateShow`, `useMemo`, `useShows`, `useState` |
+| **Data hooks** | `useCreateShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useShows` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary |
+
+_No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
 
 ---
 
@@ -2070,6 +2123,7 @@ Express mounts route modules from `server/routes/` (see `server/server.js` for p
 - `server/routes/publicApiRoutes.js`
 - `server/routes/publicFormRoutes.js`
 - `server/routes/publicRoutes.js`
+- `server/routes/publicShowRoutes.js`
 - `server/routes/qaRoutes.js`
 - `server/routes/queueAdminRoutes.js`
 - `server/routes/scheduleRoutes.js`

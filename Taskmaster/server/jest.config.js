@@ -4,6 +4,8 @@ module.exports = {
   maxWorkers: 1,
   forceExit: true,
   setupFilesAfterEnv: ['./tests/setup.js'],
+  // Stress tests are slow — run them with `npm run test:stress`.
+  testPathIgnorePatterns: ['/node_modules/', '/tests/stress/'],
   clearMocks: true,
   collectCoverageFrom: [
     '**/*.js',

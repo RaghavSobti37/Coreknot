@@ -157,6 +157,7 @@ function registerRoutes(app) {
   app.use('/api/logs', require('../routes/logRoutes'));
   app.use('/api/teams', require('../routes/teamRoutes'));
   app.use('/api/artists', require('../domains/artists/routes'));
+  app.use('/api/shows', require('../domains/shows/routes'));
   app.use('/api/auth', require('../domains/artists/connectRoutes'));
   app.use('/api/v2/artists', require('../domains/artists/v2Routes'));
   app.use('/api/gamification', require('../routes/gamificationRoutes'));
@@ -169,6 +170,7 @@ function registerRoutes(app) {
 
   // --- Webhooks & tracking (public, rate-limited) ---
   app.use('/api/public/forms', require('../routes/publicFormRoutes'));
+  app.use('/api/public/shows', require('../routes/publicShowRoutes'));
   app.post('/api/crm/unsubscribe', crmUnsubscribeLimiter, asyncHandler(async (req, res) => {
     const { email, reason, tenantSlug, orgSlug } = req.body;
     if (!email || typeof email !== 'string') {

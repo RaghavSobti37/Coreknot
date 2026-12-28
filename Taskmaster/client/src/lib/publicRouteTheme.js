@@ -9,6 +9,7 @@ const PUBLIC_PATH_PREFIXES = [
   '/relegends',
   '/privacy',
   '/userdata',
+  '/show-logistics',
 ];
 
 /** Normalize pathname for route checks (no trailing slash except root). */

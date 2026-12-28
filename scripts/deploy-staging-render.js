@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Option C: deploy staging Express + Nest via Render API, wait, run readiness.
+ * Option C: deploy staging Express API via Render API, wait, run readiness.
  *
  * Usage:
  *   node scripts/deploy-staging-render.js [--clear-cache] [--wait] [--loop]
@@ -13,7 +13,7 @@ const clearCache = process.argv.includes('--clear-cache');
 const shouldWait = process.argv.includes('--wait') || process.argv.includes('--loop');
 const shouldLoop = process.argv.includes('--loop');
 
-const STAGING_NAMES = ['coreknot-api-staging', 'coreknot-nest-staging'];
+const STAGING_NAMES = ['coreknot-api-staging'];
 
 const apiKey = loadRenderApiKey();
 
