@@ -351,6 +351,11 @@ exports.createUserAdmin = async (req, res) => {
       mustChangePassword: true,
     });
 
+    // Membership now, not on first login: until it exists the new person can't be picked as a
+    // show manager or assignee (those checks read TenantMembership).
+    const { backfillMembershipFromUser } = require('../../../services/tenantMembershipService');
+    await backfillMembershipFromUser(user);
+
     const warnings = [];
     if (!isClerkConfigured() && process.env.NODE_ENV === 'production') {
       // Sign-in on the web app goes through Clerk. Without CLERK_SECRET_KEY on this API no Clerk

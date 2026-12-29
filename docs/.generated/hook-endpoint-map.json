@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "hooks": {
     "useAcceptArtistMembership": {
       "files": [
@@ -4552,6 +4552,14 @@
     "useOrgPath": {
       "files": [
         {
+          "file": "Taskmaster/client/src/components/org/OrgOnboardingChecklist.jsx",
+          "endpoints": [
+            "/api/tenants/${tenantId}/onboarding",
+            "/api/tenants/${tenantId}/unlocks"
+          ],
+          "network": true
+        },
+        {
           "file": "Taskmaster/client/src/components/org/OrgSwitcher.jsx",
           "endpoints": [
             "/api/tenants/memberships",
@@ -4589,6 +4597,8 @@
         "/api/projects/workspaces",
         "/api/projects/workspaces/${encodeURIComponent(workspaceApiName)}",
         "/api/projects/workspaces/${group.name}",
+        "/api/tenants/${tenantId}/onboarding",
+        "/api/tenants/${tenantId}/unlocks",
         "/api/tenants/memberships",
         "/api/tenants/select",
         "/api/users/team"

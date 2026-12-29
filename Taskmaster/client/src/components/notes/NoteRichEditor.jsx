@@ -41,7 +41,7 @@ export default function NoteRichEditor({
     () => [
       'header',
       'bold', 'italic', 'underline', 'strike',
-      'list', 'bullet', 'indent', 'blockquote', 'code-block',
+      'list', 'indent', 'blockquote', 'code-block',
       'link',
     ],
     []

@@ -16,7 +16,7 @@
     "routes": [
       "/dashboard"
     ],
-    "lines": 361,
+    "lines": 352,
     "defaultExport": "Dashboard",
     "namedExports": [],
     "hooks": [
@@ -42,6 +42,7 @@
     "components": [
       "BrandedLoadingPanel",
       "DashboardTierLayout",
+      "HomeHeader",
       "OrgOnboardingChecklist"
     ]
   },
@@ -493,7 +494,7 @@
     "routes": [
       "/admin/ops-hub"
     ],
-    "lines": 305,
+    "lines": 307,
     "defaultExport": "function",
     "namedExports": [],
     "hooks": [
@@ -2726,7 +2727,7 @@
   {
     "file": "Taskmaster/client/src/pages/settings/tabs/ProfileTab.jsx",
     "routes": [],
-    "lines": 503,
+    "lines": 518,
     "defaultExport": "function",
     "namedExports": [],
     "hooks": [

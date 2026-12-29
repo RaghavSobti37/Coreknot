@@ -5,6 +5,7 @@ import { resolveTaskWorkspaceColor, getTaskRowStyle } from '../../utils/workspac
 import { getTaskAssignee, getTaskAssignedBy, displayPersonName } from '../../utils/taskReview';
 import { resolveTaskId } from '../../utils/taskCompletion';
 import MentionTitle from '../mentions/MentionTitle';
+import WidgetEmpty from './WidgetEmpty';
 
 const ReviewTaskRow = ({
   task,
@@ -129,9 +130,7 @@ const ReviewQueueCard = ({
     >
       {loading && <ReviewQueuePlaceholder />}
       {!loading && tasks.length === 0 && (
-        <div className={`flex items-center justify-center ${REVIEW_BODY_MIN} px-6`}>
-          <span className="text-emerald-500 font-bold text-xs">All Caught Up!</span>
-        </div>
+        <WidgetEmpty icon={ClipboardCheck} className={REVIEW_BODY_MIN}>No tasks waiting for your review.</WidgetEmpty>
       )}
       {!loading &&
         tasks.length > 0 && (

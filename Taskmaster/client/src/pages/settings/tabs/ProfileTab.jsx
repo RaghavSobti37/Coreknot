@@ -35,6 +35,8 @@ import {
 } from '../../../constants/avatarCatalog';
 import { useUnsavedChanges, stableJsonEqual } from '../../../hooks/useUnsavedChanges';
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { resetSectionIntros } from '../../../utils/onboardingStorage';
 
 const formatProfileDob = (value) => formatDobInput(value);
 
@@ -480,19 +482,32 @@ export default function ProfileTab() {
             <h3 className="text-sm font-bold text-[var(--color-text-primary)]">Product tour</h3>
             <p className="text-xs text-[var(--color-text-muted)] mt-1 leading-relaxed">
               Replay the guided walkthrough of navigation, inbox, tasks, and app install tips.
+              Section tips show a short animated guide the first time you open each page.
             </p>
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-3"
-              onClick={() => {
-                if (!user?._id) return;
-                navigate('/dashboard');
-                window.dispatchEvent(new CustomEvent('coreknot:replay-onboarding'));
-              }}
-            >
-              Replay tutorial
-            </Button>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  if (!user?._id) return;
+                  navigate('/dashboard');
+                  window.dispatchEvent(new CustomEvent('coreknot:replay-onboarding'));
+                }}
+              >
+                Replay tutorial
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  if (!user?._id) return;
+                  resetSectionIntros(user._id);
+                  toast.success('Section tips are back on. Open any page to see its tip.');
+                }}
+              >
+                Show section tips again
+              </Button>
+            </div>
           </div>
         </div>
       </section>

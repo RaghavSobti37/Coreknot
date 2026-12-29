@@ -72,6 +72,18 @@ describe('admin create/delete user — Clerk login integrity', () => {
     expect(res.body.warnings).toBeUndefined();
   });
 
+  it('a new user is an active member at once, so they can be assigned to a show before first login', async () => {
+    const { agent, stamp, tenant } = await adminAgent();
+    const res = await agent.post('/api/users').send({ name: 'Fresh Person', email: `fresh-${stamp}@coreknot-test.local` });
+    expect(res.statusCode).toBe(201);
+    const saved = await User.findOne({ email: `fresh-${stamp}@coreknot-test.local` }).setOptions({ bypassTenant: true });
+    const row = await TenantMembership.findOne({ userId: saved._id, tenantId: tenant._id }).setOptions({ bypassTenant: true });
+    expect(row).toMatchObject({ status: 'active', role: 'member' });
+    const show = await agent.post('/api/shows').send({ title: 'Assign test', brand: 'college', manager: String(saved._id) });
+    expect(show.statusCode).toBe(201);
+    expect(String(show.body.manager._id || show.body.manager)).toBe(String(saved._id));
+  });
+
   it('deleting a user also deletes their Clerk login, and reports failures', async () => {
     const { agent, stamp, tenant } = await adminAgent();
     const victim = await User.create({ name: 'Leaver', email: `leaver-${stamp}@coreknot-test.local`, password: DEV_DEFAULT_PASSWORD, clerkId: `user_leaver_${stamp}`, tenantId: tenant._id });

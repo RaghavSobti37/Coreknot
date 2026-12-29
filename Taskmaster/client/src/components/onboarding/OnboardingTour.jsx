@@ -15,8 +15,9 @@ const VIEWPORT_MARGIN = 16;
 const MOBILE_DOCK_OFFSET = 'calc(5.5rem + env(safe-area-inset-bottom))';
 const CARD_HEIGHT_ESTIMATE = 300;
 
-function isDashboardRoute(pathname) {
-  return pathname === '/dashboard' || pathname === '/';
+/** /dashboard, /, or an org-scoped /<org-slug>/dashboard. */
+export function isDashboardRoute(pathname) {
+  return pathname === '/dashboard' || pathname === '/' || /^\/[^/]+\/dashboard\/?$/.test(pathname || '');
 }
 
 function clamp(value, min, max) {

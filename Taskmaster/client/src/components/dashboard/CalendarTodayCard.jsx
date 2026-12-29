@@ -1,7 +1,8 @@
 import React from 'react';
-import { Calendar as CalendarIcon, Clock, Video } from 'lucide-react';
+import { Calendar as CalendarIcon, Clock, Video, CalendarDays } from 'lucide-react';
 import { DashboardWidgetShell, DataListRow, CountBadge } from '../ui';
 import { formatEventRangeLabel, normalizeMeetingLink } from '../../utils/calendarEventTime';
+import WidgetEmpty from './WidgetEmpty';
 
 /** Dashboard widget (componentId: schedule) — calendar events for today, not team task Schedule page. */
 const CalendarTodayCard = ({ calendar = [], loading = false }) => {
@@ -28,9 +29,7 @@ const CalendarTodayCard = ({ calendar = [], loading = false }) => {
       actions={<CountBadge count={calendar.length} size="sm" variant="info" />}
     >
       {calendar.length === 0 ? (
-        <p className="text-xs text-[var(--color-text-muted)] font-medium italic text-center py-6 px-4">
-          No events planned for today
-        </p>
+        <WidgetEmpty icon={CalendarDays} actionLabel="Open calendar" actionTo="/calendar">Nothing on your calendar today.</WidgetEmpty>
       ) : (
         <div>
           {calendar.map((event) => {
