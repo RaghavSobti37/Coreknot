@@ -11,7 +11,7 @@ const { validatePasswordStrength, generateSecurePassword } = require('../../../u
 const { normalizePasswordInput } = require('../../../utils/passwordAuth');
 const { canSetPasswordWithoutCurrent, attachProfileCompletion } = require('../../../utils/profileCompleteness');
 const { isProtectedRootAdmin } = require('../../../utils/platformAccess');
-const { invalidateAuthUserCache } = require('../../../utils/authUserLookup');
+const { invalidateAuthUserCache, COLLEAGUE_SELECT } = require('../../../utils/authUserLookup');
 const { isClerkConfigured } = require('../../../utils/clerkAuth');
 const {
   provisionClerkUserForCoreKnotUser,
@@ -50,7 +50,7 @@ exports.getTeam = async (req, res) => {
     const query = {};
     const [users, total] = await Promise.all([
       User.find(query)
-        .select('-password')
+        .select(COLLEAGUE_SELECT)
         .populate('departmentId', 'name slug permissionPreset pagePermissions')
         .skip(skip)
         .limit(limit)
@@ -134,7 +134,7 @@ exports.updateUserTeams = async (req, res) => {
     if (teams) update.teams = teams.map((t) => t.toUpperCase());
 
     const user = await User.findByIdAndUpdate(req.params.id, { $set: update }, { returnDocument: 'after' })
-      .select('-password')
+      .select(COLLEAGUE_SELECT)
       .populate('departmentId', 'name slug permissionPreset pagePermissions');
     res.json(user);
   } catch (err) {
@@ -221,7 +221,7 @@ exports.updateProfile = async (req, res) => {
     }
 
     const updatedUser = await User.findById(user._id)
-      .select('-password')
+      .select(COLLEAGUE_SELECT)
       .populate('departmentId', 'name slug permissionPreset pagePermissions signupAllowed');
     const { emitOnboardingEvent } = require('../../../services/onboardingEvents');
     emitOnboardingEvent('profile.updated', {
@@ -242,7 +242,7 @@ exports.getDirectory = async (req, res) => {
     const adminView = isAdminUser(req.user);
 
     const users = await User.find()
-      .select(adminView ? '+password' : '-password')
+      .select(adminView ? COLLEAGUE_SELECT.replace('-password', '+password') : COLLEAGUE_SELECT)
       .populate('departmentId', 'name slug permissionPreset pagePermissions')
       .skip(skip)
       .limit(limit);
@@ -364,12 +364,15 @@ exports.createUserAdmin = async (req, res) => {
     }
     if (isClerkConfigured() && !isE2eTestUser(emailLower)) {
       try {
+        const Tenant = require('../../../models/Tenant');
+        const org = req.tenantId ? await Tenant.findById(req.tenantId).select('clerkOrganizationId') : null;
         const { clerkUserId, orgMembership } = await provisionClerkUserForCoreKnotUser({
           email: emailLower,
           name: name.trim(),
           phone: phone || '',
           plainPassword: temporaryPassword,
           dbUserId: user._id,
+          clerkOrganizationId: org?.clerkOrganizationId,
         });
         user.clerkId = clerkUserId;
         await user.save();
@@ -392,7 +395,7 @@ exports.createUserAdmin = async (req, res) => {
     }
 
     const populated = await User.findById(user._id)
-      .select('-password')
+      .select(COLLEAGUE_SELECT)
       .populate('departmentId', 'name slug permissionPreset pagePermissions signupAllowed');
 
     res.status(201).json({
@@ -509,7 +512,7 @@ exports.updateUserAdmin = async (req, res) => {
     await invalidateAuthUserCache(targetUser._id);
 
     const updatedUser = await User.findById(req.params.id)
-      .select('-password')
+      .select(COLLEAGUE_SELECT)
       .populate('departmentId', 'name slug permissionPreset pagePermissions signupAllowed');
     res.json({ ...updatedUser.toObject(), hasPassword: !!targetUser.password });
   } catch (err) {

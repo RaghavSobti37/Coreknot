@@ -51,9 +51,15 @@ const getProfileCompletionIssues = (user) => {
   return issues;
 };
 
+/** Google tokens and push keys are server-side secrets — never send them to the browser. */
+const withoutSecrets = ({ googleAccessToken, googleRefreshToken, pushSubscriptions, googleAccounts, ...safe }) => ({
+  ...safe,
+  ...(googleAccounts ? { googleAccounts: googleAccounts.map(({ accessToken, refreshToken, ...account }) => account) } : {}),
+});
+
 const attachProfileCompletion = (user) => {
   if (!user) return user;
-  const plain = user.toObject ? user.toObject() : { ...user };
+  const plain = withoutSecrets(user.toObject ? user.toObject() : { ...user });
   const issues = getProfileCompletionIssues(plain);
   return {
     ...plain,

@@ -108,7 +108,32 @@ const ensureClerkOrganizationAccess = async ({
   throw err;
 };
 
+/**
+ * The organization id can come from the request body or the env pin, so it proves nothing by itself.
+ * Return the tenant only when the person belongs to it; otherwise null (they sign in without an org).
+ */
+const resolveVerifiedTenant = async ({ clerkClient, profile, clerkOrganizationId, tenant }) => {
+  if (!tenant) return null;
+  if (profile.clerkOrganizationId === clerkOrganizationId) return tenant;
+
+  const User = require('../models/User');
+  const { getMembership } = require('../services/tenantMembershipService');
+  const user = await User.findOne({ email: profile.email }).select('tenantId').setOptions({ bypassTenant: true });
+  if (user && (String(user.tenantId || '') === String(tenant._id) || await getMembership(user._id, tenant._id))) {
+    return tenant;
+  }
+
+  const email = String(profile.email || '').trim().toLowerCase();
+  const isPinned = clerkOrganizationId === pinnedClerkOrganizationId();
+  const allowedDomain = isPinned ? tenantAllowedDomain(tenant) : String(tenant.allowedEmailDomain || '').trim();
+  if (allowedDomain && matchesAllowedDomain(email, allowedDomain)) return tenant;
+  if (isPinned && email && email === (process.env.ADMIN_EMAIL || '').trim().toLowerCase()) return tenant;
+
+  return await isOrgMember(clerkClient, profile.clerkUserId, clerkOrganizationId) ? tenant : null;
+};
+
 module.exports = {
+  resolveVerifiedTenant,
   emailDomain,
   matchesAllowedDomain,
   pinnedClerkOrganizationId,

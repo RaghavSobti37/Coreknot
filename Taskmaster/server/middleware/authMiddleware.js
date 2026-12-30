@@ -40,31 +40,28 @@ const applySessionTenant = async (req, user, decoded = null) => {
       if (memberships.length > 1) {
         return { tenantId: null, needsTenantSelection: true };
       }
+      return { tenantId: null, needsTenantSelection: false, accessRevoked: true };
     }
     return { tenantId, needsTenantSelection: false };
   }
 
-  if (orgFirst) {
-    if (memberships.length > 0) {
-      return { tenantId: null, needsTenantSelection: true };
-    }
-    return { tenantId: user.tenantId || null, needsTenantSelection: false };
+  // backfillMembershipFromUser ran above, so user.tenantId without an active membership means access was removed.
+  if (memberships.length === 0) {
+    return { tenantId: null, needsTenantSelection: false, accessRevoked: Boolean(user.tenantId) };
   }
+  if (orgFirst) return { tenantId: null, needsTenantSelection: true };
 
   if (memberships.length === 1) {
     tenantId = memberships[0].tenantId?._id || memberships[0].tenantId;
     return { tenantId, needsTenantSelection: false };
   }
-  if (memberships.length > 1) {
-    return { tenantId: null, needsTenantSelection: true };
-  }
-  return { tenantId: user.tenantId || null, needsTenantSelection: false };
+  return { tenantId: null, needsTenantSelection: true };
 };
 
 const { isRootAdminUser } = require('../../shared/platformUserIds');
 
-const authContext = (req, user, tenantId) => {
-  const effectiveTenantId = tenantId || user.tenantId;
+const authContext = (req, user, tenantId, accessRevoked = false) => {
+  const effectiveTenantId = accessRevoked ? null : tenantId || user.tenantId;
   return {
     tenantId: effectiveTenantId,
     userId: user._id?.toString?.() || user._id,
@@ -171,9 +168,9 @@ const optionalAuthenticate = async (req, res, next) => {
   req.user = user;
   req.tenantId = session.tenantId != null
     ? session.tenantId
-    : (session.needsTenantSelection ? null : user.tenantId);
+    : (session.needsTenantSelection || session.accessRevoked ? null : user.tenantId);
   req.needsTenantSelection = session.needsTenantSelection;
-  return runWithContext(authContext(req, user, req.tenantId), next);
+  return runWithContext(authContext(req, user, req.tenantId, session.accessRevoked), next);
 };
 
 const protect = async (req, res, next) => {
@@ -209,6 +206,13 @@ const protect = async (req, res, next) => {
     });
   }
 
+  if (session.accessRevoked && !allowTenantSelection) {
+    return res.status(403).json({
+      error: 'You no longer have access to this organization.',
+      code: 'ORG_ACCESS_REVOKED',
+    });
+  }
+
   let effectiveUser = user;
   if (session.tenantId) {
     const membership = await getMembership(user._id, session.tenantId);
@@ -224,8 +228,8 @@ const protect = async (req, res, next) => {
   req.user = effectiveUser;
   req.tenantId = session.tenantId != null
     ? session.tenantId
-    : (session.needsTenantSelection ? null : user.tenantId);
-  return rejectClientTenantSpoof(req, res, () => runWithContext(authContext(req, effectiveUser, req.tenantId), next));
+    : (session.needsTenantSelection || session.accessRevoked ? null : user.tenantId);
+  return rejectClientTenantSpoof(req, res, () => runWithContext(authContext(req, effectiveUser, req.tenantId, session.accessRevoked), next));
 };
 
 const admin = (req, res, next) => {
