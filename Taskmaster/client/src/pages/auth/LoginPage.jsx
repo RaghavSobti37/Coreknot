@@ -22,7 +22,7 @@ const linkClass =
   'text-[var(--brand-green)] font-medium hover:text-[var(--brand-teal-deep)] underline-offset-2 hover:underline transition-colors';
 
 const forgotBtnClass =
-  'text-sm text-[var(--brand-green)] font-medium hover:text-[var(--brand-teal-deep)] underline-offset-2 hover:underline transition-colors';
+  'text-sm text-teal-100 font-medium hover:text-white underline-offset-2 hover:underline transition-colors';
 
 function RateLimitHint({ visible }) {
   if (!visible) return null;

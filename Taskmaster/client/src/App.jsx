@@ -101,6 +101,7 @@ const ComponentsShowcase = lazyWithRetry(() => import('./pages/dev/ComponentsSho
 const CrmHub = lazyWithRetry(() => import('./pages/hubs/CrmHub'));
 const OfficeHub = lazyWithRetry(() => import('./pages/hubs/OfficeHub'));
 const ManagementHub = lazyWithRetry(() => import('./pages/hubs/ManagementHub'));
+const ShowLogisticsPublicPage = lazyWithRetry(() => import('./pages/shows/ShowLogisticsPublicPage'));
 const AdminConsole = lazyWithRetry(() => import('./pages/hubs/AdminConsole'));
 const AutoMailerRedirectPage = lazyWithRetry(() => import('./pages/emails/AutoMailerRedirectPage'));
 const MainLayout = lazyWithRetry(() => import('./components/MainLayout'));
@@ -260,6 +261,7 @@ function App() {
           <Route path="/preview/artist/:id/analytics" element={<LegacyArtistAnalyticsRedirect />} />
           <Route path="/preview/artist/:id/*" element={<ArtistDetail isPreview={true} />} />
           <Route path="/unsubscribe" element={<UnsubscribePage />} />
+          <Route path="/show-logistics/:token" element={<ShowLogisticsPublicPage />} />
           <Route path="/artist/:slug" element={<ArtistPublicProfile />} />
 
           <Route element={<ProtectedRoute />}>
@@ -348,7 +350,7 @@ function App() {
               <Route element={<PageRoute pages={['equipment', 'contacts', 'subscriptions']} />}>
                 <Route path="office" element={<OfficeHub />} />
               </Route>
-              <Route element={<PageRoute pages={['finance', 'announcements', 'org_documents', 'artists']} />}>
+              <Route element={<PageRoute pages={['finance', 'announcements', 'org_documents', 'artists', 'shows']} />}>
                 <Route path="management" element={<ManagementHub />} />
               </Route>
               <Route element={<PageRoute pages={['admin_users', 'admin_teams', 'admin_data', 'admin_artist_path', 'admin_exly', 'admin_scripts', 'admin_gamification', 'admin_project_analytics', 'admin_roles']} />}>
@@ -365,6 +367,7 @@ function App() {
               <Route path="documents" element={<OrgNavigate to="/management?tab=documents" replace />} />
               <Route path="management/announcements" element={<OrgNavigate to="/management?tab=announcements" replace />} />
               <Route path="artists" element={<OrgNavigate to="/management?tab=artists" replace />} />
+              <Route path="shows" element={<OrgNavigate to="/management?tab=shows" replace />} />
 
               <Route element={<PageRoute page="assets" />}>
                 <Route element={<AssetsHubLayout />}>

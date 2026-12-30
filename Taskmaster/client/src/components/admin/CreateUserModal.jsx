@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { UserPlus, Copy, Check, RefreshCw, CalendarDays } from 'lucide-react';
 import { Button, Input } from '../ui';
-import { ModalShell, ModalHeader, ModalBody, ModalFooter } from '../ui/modals';;
+import { ModalShell, ModalHeader, ModalBody, ModalFooter } from '../ui/modals';
 import { formatUserCredentialsForCopy } from '../../utils/passwordValidation';
 import { parseDobInput } from '../../utils/dateDisplay';
 
@@ -17,12 +17,14 @@ const EMPTY_FORM = {
 const CreateUserModal = ({ isOpen, onClose, departments = [], onCreate, isPending }) => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [credentials, setCredentials] = useState(null);
+  const [warnings, setWarnings] = useState([]);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
 
   const reset = () => {
     setForm(EMPTY_FORM);
     setCredentials(null);
+    setWarnings([]);
     setCopied(false);
     setError('');
   };
@@ -50,6 +52,7 @@ const CreateUserModal = ({ isOpen, onClose, departments = [], onCreate, isPendin
         gender: form.gender,
       });
       setCredentials(result.credentials);
+      setWarnings(Array.isArray(result.warnings) ? result.warnings : []);
     } catch (err) {
       setError(err.response?.data?.error || err.message || 'Failed to create user');
     }
@@ -89,8 +92,17 @@ const CreateUserModal = ({ isOpen, onClose, departments = [], onCreate, isPendin
                 <p className="text-sm font-mono font-bold break-all select-all">{credentials.temporaryPassword}</p>
               </div>
             </div>
+            {warnings.length > 0 && (
+              <div role="alert" className="space-y-1 rounded-[var(--radius-atomic)] border border-amber-500/40 bg-amber-500/10 p-3">
+                <p className="text-xs font-bold text-amber-700 dark:text-amber-300">This login may not work yet</p>
+                {warnings.map((w) => (
+                  <p key={w} className="text-xs text-amber-800 dark:text-amber-200">{w}</p>
+                ))}
+              </div>
+            )}
             <p className="text-xs text-[var(--color-text-muted)]">
-              User must set a new password on first login. Password requirements are shown at that step.
+              Ask the user to sign in with this email and password. On a new device they may be asked for a
+              code sent to their email — that is normal. They can change the password later in Profile settings.
             </p>
           </ModalBody>
           <ModalFooter className="gap-2">

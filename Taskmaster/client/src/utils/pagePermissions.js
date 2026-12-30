@@ -18,8 +18,8 @@ export const PRESET_PAGES = {
   ops: [...BASE_PAGE_KEYS, ...OPS_EXTRA_PAGES],
   operations: [...BASE_PAGE_KEYS, ...OPS_EXTRA_PAGES],
   sales: [...BASE_PAGE_KEYS, 'leads', 'followups', 'bookings'],
-  'artist-management': [...BASE_PAGE_KEYS, 'artists', 'leads', 'followups', 'bookings'],
-  'artist-business': [...BASE_PAGE_KEYS, 'artists', 'leads', 'followups', 'bookings'],
+  'artist-management': [...BASE_PAGE_KEYS, 'artists', 'shows', 'leads', 'followups', 'bookings'],
+  'artist-business': [...BASE_PAGE_KEYS, 'artists', 'shows', 'leads', 'followups', 'bookings'],
   creative: [...BASE_PAGE_KEYS, ...CREATIVE_EXTRA_PAGES],
   standard: BASE_PAGE_KEYS,
 };

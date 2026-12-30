@@ -4,6 +4,7 @@ import FinancePage from '../finance/FinancePage';
 import AnnouncementsPage from '../management/AnnouncementsPage';
 import DocumentsPage from '../management/DocumentsPage';
 import ArtistsCollection from '../artists/ArtistsCollection';
+import ShowsPage from '../shows/ShowsPage';
 
 export default function ManagementHub() {
   return (
@@ -14,6 +15,7 @@ export default function ManagementHub() {
         announcements: AnnouncementsPage,
         documents: DocumentsPage,
         artists: ArtistsCollection,
+        shows: ShowsPage,
       }}
     />
   );

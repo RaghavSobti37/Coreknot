@@ -95,7 +95,7 @@ const MAIL_TEMPLATE_QUILL_MODULES = {
 };
 
 const MAIL_TEMPLATE_QUILL_FORMATS = [
-  'header', 'bold', 'italic', 'underline', 'link', 'image', 'list', 'bullet', 'indent', 'break',
+  'header', 'bold', 'italic', 'underline', 'link', 'image', 'list', 'indent', 'break',
 ];
 
 function TemplateLibraryPreview({ template, onClose }) {

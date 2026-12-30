@@ -23,3 +23,4 @@ export * from './notes';
 export * from './misc';
 export * from './systemHealth';
 export * from './assets';
+export * from './shows';

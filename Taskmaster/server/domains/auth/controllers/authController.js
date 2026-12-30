@@ -134,9 +134,10 @@ const attachActiveTenantFields = async (payload, activeTenantId) => {
 };
 
 const sendAuthSuccess = async (req, res, populated, { authMethod, clerkActiveTenantId } = {}) => {
-  const { assertLoginAllowed } = require('../../../services/tenantSecurityService');
+  const { assertLoginAllowed, needsMfaEnrollment } = require('../../../services/tenantSecurityService');
+  let loginTenant = null;
   try {
-    await assertLoginAllowed({ req, user: populated, authMethod });
+    loginTenant = await assertLoginAllowed({ req, user: populated, authMethod });
   } catch (err) {
     return apiError(res, err.message, err.status || 403);
   }
@@ -191,6 +192,8 @@ const sendAuthSuccess = async (req, res, populated, { authMethod, clerkActiveTen
   }));
   payload.needsTenantSelection = needsTenantSelection;
   payload.needsOrgCreate = needsOrgCreate;
+  // Org requires 2FA but this (new) user has not enrolled yet — allowed in during the grace window.
+  payload.mfaSetupRequired = needsMfaEnrollment(loginTenant, populated);
   if (authMethod === 'guest') {
     payload.isGuest = true;
   }

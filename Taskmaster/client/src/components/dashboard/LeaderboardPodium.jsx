@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { LeaderboardUpdatedBadge } from './LeaderboardRecalcHint';
 import LeaderboardBreakdownModal from './LeaderboardBreakdownModal';
 import LeaderboardRow from './LeaderboardRow';
+import WidgetEmpty from './WidgetEmpty';
 
 const TOP_N = 5;
 
@@ -68,7 +69,7 @@ const LeaderboardPodium = () => {
         )}
         {isLoading && <DataLoading className="!py-3" />}
         {!isLoading && !isError && entries.length === 0 && (
-          <p className="text-[10px] tm-data-meta italic px-4 py-3">No team members yet</p>
+          <WidgetEmpty icon={Trophy} actionLabel="Invite a teammate" actionTo="/admin/users">The leaderboard fills in as your team completes tasks.</WidgetEmpty>
         )}
         {!isLoading && !isError && topFive.length > 0 && (
           <div className="flex flex-col">

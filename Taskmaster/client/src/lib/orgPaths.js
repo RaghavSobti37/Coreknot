@@ -12,6 +12,7 @@ export const RESERVED_ORG_SLUGS = new Set([
   'oauth',
   'preview',
   'unsubscribe',
+  'show-logistics',
   'landing',
   'api',
   'upgrade',

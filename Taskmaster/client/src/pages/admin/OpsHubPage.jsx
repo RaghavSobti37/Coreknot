@@ -222,7 +222,9 @@ export default function OpsHubPage() {
           </div>
         </div>
 
-        <QueryErrorBanner error={entitiesQuery.error} message={getQueryErrorMessage(entitiesQuery.error)} />
+        {entitiesQuery.error && (
+          <QueryErrorBanner error={entitiesQuery.error} message={getQueryErrorMessage(entitiesQuery.error)} />
+        )}
 
         {showAnalytics && <OpsHubAnalyticsPanel analytics={analyticsQuery.data} />}
 

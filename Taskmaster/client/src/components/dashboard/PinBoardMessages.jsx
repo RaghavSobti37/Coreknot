@@ -13,6 +13,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useConfirm } from '../../contexts/confirmContext';
 import { useToast } from '../../contexts/ToastContext';
 import { canDeletePin } from '../../utils/pinBoardPermissions';
+import WidgetEmpty from './WidgetEmpty';
 
 const PIN_BODY_MIN = 'min-h-[156px]';
 
@@ -68,9 +69,7 @@ const PinBoardMessages = () => {
         </div>
       )}
       {!isLoading && pins.length === 0 && (
-        <p className={`text-[10px] text-[var(--color-text-muted)] italic text-center ${PIN_BODY_MIN} flex items-center justify-center`}>
-          No pins yet
-        </p>
+        <WidgetEmpty icon={Pin} className={PIN_BODY_MIN}>No pins yet. Pin a note for the whole team to see.</WidgetEmpty>
       )}
       {!isLoading &&
         pins.map((pin) => {

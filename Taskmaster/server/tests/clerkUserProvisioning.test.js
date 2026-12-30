@@ -46,7 +46,8 @@ describe('clerkUserProvisioning', () => {
       clerkOrganizationId: 'org_admins_own',
     });
 
-    expect(result).toEqual({ clerkUserId: 'user_new', created: true });
+    expect(result).toMatchObject({ clerkUserId: 'user_new', created: true });
+    expect(result.orgMembership).toBeDefined();
     expect(clerkClient.users.createUser).toHaveBeenCalledWith(
       expect.objectContaining({
         emailAddress: ['new@example.com'],

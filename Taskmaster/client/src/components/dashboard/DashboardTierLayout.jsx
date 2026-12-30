@@ -9,7 +9,8 @@ import {
   filterWidgetsForMobileGrid,
   sortSectionWidgets,
   sortWidgetsForMobileStack,
-  getWidgetGridStyle,
+  fitRowsToGrid,
+  sectionMaxCols,
   getSectionGridStyle,
   getWidgetMinHeightClass,
 } from '../../lib/dashboardSections';
@@ -93,6 +94,7 @@ export default function DashboardTierLayout({
     const minH = getWidgetMinHeightClass(sectionId);
     const mobileMinH = getWidgetMinHeightClass(sectionId, { mobile: true });
     const desktopWidgets = sortSectionWidgets(widgets);
+    const placement = fitRowsToGrid(desktopWidgets, sectionMaxCols(sectionId));
     const mobileWidgets = filterWidgetsForMobileGrid(sortWidgetsForMobileStack(widgets));
 
     return (
@@ -113,7 +115,7 @@ export default function DashboardTierLayout({
             <div
               key={el.componentId}
               className={`${minH} min-w-0 h-full`}
-              style={getWidgetGridStyle(el, sectionId)}
+              style={placement.get(el.componentId)}
             >
               {renderLayoutWidget(el, sectionId, {
                 ...widgetProps,
@@ -154,9 +156,9 @@ export default function DashboardTierLayout({
 
       {teamWidgets.length > 0 && (
         <div className="space-y-3 min-w-0">
-          <p className="text-[10px] font-black uppercase tracking-widest text-[var(--color-text-muted)] px-0.5">
-            {teamSection?.sectionLabel || 'TEAM AND WORK CONTEXT'}
-          </p>
+          <h2 className="tm-widget-label px-0.5">
+            {teamSection?.sectionLabel || 'Your team'}
+          </h2>
           {renderSectionGrid('team-context', teamWidgets, {
             compact: true,
             maxItems: 4,
@@ -167,7 +169,6 @@ export default function DashboardTierLayout({
       {(groups.analytics?.length ?? 0) > 0 && (
         <DashboardCollapsibleSection
           title="Analytics & reporting"
-          sectionLabel="ANALYTICS AND REPORTING — secondary tab or lower fold"
           subtitle="CRM, campaigns, department stats, and more"
           defaultCollapsed={sectionCollapsed.analytics}
           collapsed={sectionCollapsed.analytics}

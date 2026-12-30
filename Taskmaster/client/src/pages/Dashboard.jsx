@@ -1,7 +1,6 @@
 import React, { useMemo, Suspense, useState, useEffect, lazy } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { SlidersHorizontal } from 'lucide-react';
-import { PageContainer, Button } from '../components/ui/primitives';
+import { PageContainer } from '../components/ui/primitives';
 import QueryErrorBanner, { getQueryErrorMessage } from '../components/ui/QueryErrorBanner';
 import BrandedLoadingPanel from '../components/ui/BrandedLoadingPanel';
 import { useAuth } from '../contexts/AuthContext';
@@ -36,6 +35,7 @@ import { isDashboardBooting, shouldDeferWidgetRender } from '../lib/dashboardBoo
 import { getLazyDashboardWidget } from '../lib/dashboardWidgetLoaders';
 import { isAdminUser } from '../utils/departmentPermissions';
 import OrgOnboardingChecklist from '../components/org/OrgOnboardingChecklist';
+import HomeHeader from '../components/dashboard/HomeHeader';
 
 const renderLazyWidget = (componentId, props = {}) => {
   const LazyComp = getLazyDashboardWidget(componentId);
@@ -291,22 +291,13 @@ const Dashboard = () => {
         <BrandedLoadingPanel minHeight="min-h-[60vh]" />
       ) : (
         <>
-      <div className="flex items-center justify-between gap-3 mb-3 -mt-1">
-        <h1 className="text-xl font-semibold text-[var(--color-text-primary)] tracking-tight truncate">
-          Welcome, {user?.name || 'there'}
-        </h1>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => navigate(DASHBOARD_SETTINGS_PATH)}
-          className="gap-1.5 shrink-0"
-          aria-label="Customize dashboard layout"
-        >
-          <SlidersHorizontal size={14} />
-          <span className="hidden sm:inline">Customize</span>
-        </Button>
-      </div>
+      <HomeHeader
+        user={user}
+        tasks={tasks}
+        reviewCount={reviewTasks.length}
+        eventsToday={calendar.length}
+        onCustomize={() => navigate(DASHBOARD_SETTINGS_PATH)}
+      />
       <div className="mb-4">
         <OrgOnboardingChecklist
           defaultExpanded={Boolean(orgCreateHandoff)}

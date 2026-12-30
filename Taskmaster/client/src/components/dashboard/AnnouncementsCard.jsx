@@ -4,6 +4,7 @@ import { Megaphone } from 'lucide-react';
 import { DashboardWidgetShell, DataListRow, Button, DataLoading } from '../ui';
 import { useAnnouncements } from '../../hooks/useTaskmasterQueries';
 import { format } from 'date-fns';
+import WidgetEmpty from './WidgetEmpty';
 
 const isActive = (item) => !item.expiresAt || new Date(item.expiresAt) >= new Date();
 
@@ -24,7 +25,7 @@ const AnnouncementsCard = () => {
       <p className="text-[9px] text-[var(--color-text-muted)] px-4 pt-2 pb-1">Team updates from management</p>
       {isLoading && <DataLoading className="!py-3" />}
       {!isLoading && rows.length === 0 && (
-        <p className="text-[10px] text-[var(--color-text-muted)] italic text-center py-6">No announcements yet</p>
+        <WidgetEmpty icon={Megaphone}>No announcements yet. Management posts team updates here.</WidgetEmpty>
       )}
       {!isLoading && rows.map((item) => {
         const author = item.createdBy?.name || 'Team';

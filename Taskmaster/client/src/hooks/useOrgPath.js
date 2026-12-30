@@ -20,6 +20,7 @@ const GLOBAL_PREFIXES = [
   '/artist',
   '/artist-workspace',
   '/unsubscribe',
+  '/show-logistics',
   '/auth',
   '/relegends',
 ];

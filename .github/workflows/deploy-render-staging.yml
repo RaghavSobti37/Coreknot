@@ -1,7 +1,11 @@
 name: Deploy Render Staging
 
+# The ONE test environment. Flow: feature branch -> merge into `staging` -> CI passes
+# -> this deploys the staging API -> test on staging -> open PR staging -> main.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [staging]
   workflow_dispatch:
 
@@ -11,26 +15,24 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy staging via Render API (Option C)
+      - name: Deploy staging API
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           RENDER_DEPLOY_HOOK_STAGING: ${{ secrets.RENDER_DEPLOY_HOOK_STAGING }}
-          RENDER_DEPLOY_HOOK_NEST_STAGING: ${{ secrets.RENDER_DEPLOY_HOOK_NEST_STAGING }}
         run: |
           set -euo pipefail
           if [ -n "${RENDER_API_KEY:-}" ]; then
             node scripts/deploy-staging-render.js --wait
             exit 0
           fi
-          echo "::warning::RENDER_API_KEY not set — falling back to deploy hooks"
-          for hook in "$RENDER_DEPLOY_HOOK_STAGING" "$RENDER_DEPLOY_HOOK_NEST_STAGING"; do
-            if [ -z "$hook" ]; then
-              echo "::warning::Deploy hook missing — skip one service"
-              continue
-            fi
-            curl -fsSL -X POST "$hook"
-          done
+          if [ -z "${RENDER_DEPLOY_HOOK_STAGING:-}" ]; then
+            echo "::warning::Neither RENDER_API_KEY nor RENDER_DEPLOY_HOOK_STAGING is set — skipping staging deploy"
+            exit 0
+          fi
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_STAGING"
+          echo "Staging deploy triggered"
