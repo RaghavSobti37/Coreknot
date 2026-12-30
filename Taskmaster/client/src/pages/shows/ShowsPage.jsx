@@ -103,7 +103,7 @@ export default function ShowsPage() {
         <Button variant="ghost" onClick={() => setSelectedId(null)} className="gap-2">
           <ArrowLeft size={16} /> All shows
         </Button>
-        <ShowDetail showId={selectedId} onDeleted={() => setSelectedId(null)} />
+        <ShowDetail key={selectedId} showId={selectedId} onDeleted={() => setSelectedId(null)} />
       </div>
     );
   }

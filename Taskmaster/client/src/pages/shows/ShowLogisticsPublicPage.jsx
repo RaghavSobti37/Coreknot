@@ -13,7 +13,8 @@ const inputClass = 'w-full px-3 py-2 rounded-md border border-slate-300 bg-white
 export default function ShowLogisticsPublicPage() {
   const { token } = useParams();
   const [show, setShow] = useState(null);
-  const [fields, setFields] = useState({});
+  const [edits, setEdits] = useState({}); // only what this person typed, so a save never overwrites the other side
+  const fields = { ...show?.fields, ...edits };
   const [party, setParty] = useState('artist');
   const [name, setName] = useState('');
   const [status, setStatus] = useState({ loading: true, error: '', saved: '' });
@@ -24,7 +25,6 @@ export default function ShowLogisticsPublicPage() {
       .then((res) => {
         if (cancelled) return;
         setShow(res.data);
-        setFields(res.data.fields || {});
         setStatus({ loading: false, error: '', saved: '' });
       })
       .catch((err) => {
@@ -40,11 +40,11 @@ export default function ShowLogisticsPublicPage() {
     try {
       const res = await axios.post(
         `/api/public/shows/logistics/${encodeURIComponent(token || '')}`,
-        { party, name, fields },
+        { party, name, fields: edits },
         { withCredentials: false },
       );
       setShow(res.data.show);
-      setFields(res.data.show.fields || {});
+      setEdits({});
       const msg = res.data.changed
         ? `Saved ${res.data.changed} change${res.data.changed === 1 ? '' : 's'}${res.data.late ? ' (flagged as last-minute — the team has been told)' : ''}.`
         : 'Nothing changed.';
@@ -99,12 +99,12 @@ export default function ShowLogisticsPublicPage() {
             <div key={f}>
               <label htmlFor={`lg-${f}`} className="block text-xs font-semibold text-slate-700 mb-1">{LOGISTICS_LABELS[f] || f}</label>
               <textarea id={`lg-${f}`} rows={2} className={inputClass} maxLength={4000} value={fields[f] || ''}
-                onChange={(e) => setFields((x) => ({ ...x, [f]: e.target.value }))} />
+                onChange={(e) => setEdits((x) => ({ ...x, [f]: e.target.value }))} />
             </div>
           ))}
           {status.error && <p role="alert" className="text-sm text-red-700">{status.error}</p>}
           {status.saved && <p role="status" className="text-sm text-emerald-700">{status.saved}</p>}
-          <button type="submit" disabled={!name.trim()} className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold disabled:opacity-50">
+          <button type="submit" disabled={!name.trim() || !Object.keys(edits).length} className="px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold disabled:opacity-50">
             Save details
           </button>
         </form>
