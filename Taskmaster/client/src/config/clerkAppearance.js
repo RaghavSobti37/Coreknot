@@ -62,11 +62,6 @@ export const clerkAuthAppearance = {
       color: '#ecfdf5',
     },
     formFieldLabel: { color: '#d1fae5' },
-    formFieldInput: {
-      backgroundColor: 'rgba(255, 255, 255, 0.08)',
-      borderColor: 'rgba(167, 243, 208, 0.2)',
-      color: '#f0fdf4',
-    },
     formButtonPrimary: {
       backgroundColor: AUTH_ACCENT_BRIGHT,
       color: AUTH_PANEL_TEAL,

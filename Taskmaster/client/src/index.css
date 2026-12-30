@@ -284,6 +284,38 @@
   color: #a7f3d0;
 }
 
+/* Clerk inputs — solid white so the boxes are visible on the teal panel */
+.tm-auth-panel .cl-formFieldInput {
+  background-color: #ffffff !important;
+  color: #0b3b31 !important;
+  box-shadow: 0 0 0 1px #a7f3d0 !important;
+}
+
+.tm-auth-panel .cl-formFieldInput::placeholder {
+  color: #4b6b63 !important;
+}
+
+.tm-auth-panel .cl-formFieldInput:focus {
+  box-shadow: 0 0 0 3px #2dd4bf !important;
+}
+
+.tm-auth-panel .cl-formFieldInputShowPasswordButton {
+  color: #0b3b31 !important;
+}
+
+/* Clerk collapses the password row until the browser autofills it — always show it */
+[data-clerk-sign-in-shell] .cl-formFieldRow__password {
+  position: relative !important;
+  height: auto !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+}
+
+[data-clerk-sign-in-shell] .cl-formFieldRow__password * {
+  pointer-events: auto;
+}
+
 .dark {
   /* CoreKnot dark — neutral charcoal surfaces, TSC green on actions only */
   --color-bg-workspace: var(--global-canvas);
