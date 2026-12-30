@@ -33,6 +33,7 @@ const {
   resolveTenantForOrganization,
   ensureClerkOrganizationAccess,
   shouldEnforceClerkOrganization,
+  resolveVerifiedTenant,
 } = require('../../../utils/organizationAccess');
 const { syncClerkUserPassword } = require('../../../utils/clerkUserProvisioning');
 const { escapeHtml, safeHref, textToHtml } = require('../../../utils/emailHtml');
@@ -847,7 +848,7 @@ const clerkEstablishSessionHandler = async (req, res) => {
       bodyOrganizationId: req.body?.organizationId,
       tokenOrganizationId: profile.clerkOrganizationId,
     });
-    const tenant = await resolveTenantForOrganization(clerkOrganizationId);
+    let tenant = await resolveTenantForOrganization(clerkOrganizationId);
 
     if (require('../../../utils/orgFirstAuth').isOrgFirstAuthEnabled()) {
       if (!clerkOrganizationId) {
@@ -871,6 +872,11 @@ const clerkEstablishSessionHandler = async (req, res) => {
         clerkOrganizationId,
         tenant,
       });
+    } else {
+      tenant = await resolveVerifiedTenant({ clerkClient, profile, clerkOrganizationId, tenant });
+      if (!tenant && require('../../../utils/orgFirstAuth').isOrgFirstAuthEnabled()) {
+        return res.status(403).json({ error: 'You are not a member of this organization. Ask an admin for an invitation.' });
+      }
     }
 
     const populated = await resolveUserFromClerkProfile(profile, {

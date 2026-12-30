@@ -3,6 +3,8 @@ const { idFilter } = require('./mongoId');
 const { getCache, setCache, deleteCache } = require('../services/cacheService');
 
 const DEPARTMENT_POPULATE = 'name slug signupAllowed permissionPreset pagePermissions';
+/** Everything a colleague may see. Google tokens, push keys and the Clerk id stay on the server. */
+const COLLEAGUE_SELECT = '-password -googleId -googleAccessToken -googleRefreshToken -googleAccounts -pushSubscriptions -clerkId';
 const BYPASS = { bypassTenant: true };
 const AUTH_USER_CACHE_TTL_SECONDS = 45;
 
@@ -64,6 +66,7 @@ module.exports = {
   loadAuthUser,
   invalidateAuthUserCache,
   DEPARTMENT_POPULATE,
+  COLLEAGUE_SELECT,
   authUserCacheKey,
   serializeAuthUserForCache,
 };

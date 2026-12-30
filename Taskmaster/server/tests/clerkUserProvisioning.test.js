@@ -43,6 +43,7 @@ describe('clerkUserProvisioning', () => {
       phone: '9876543210',
       plainPassword: 'TempPass9!',
       dbUserId: '507f1f77bcf86cd799439011',
+      clerkOrganizationId: 'org_admins_own',
     });
 
     expect(result).toEqual({ clerkUserId: 'user_new', created: true });
@@ -52,7 +53,9 @@ describe('clerkUserProvisioning', () => {
         password: 'TempPass9!',
       }),
     );
-    expect(clerkClient.organizations.createOrganizationMembership).toHaveBeenCalled();
+    expect(clerkClient.organizations.createOrganizationMembership).toHaveBeenCalledWith(
+      expect.objectContaining({ organizationId: 'org_admins_own' }),
+    );
   });
 
   it('syncClerkUserPassword updates Clerk password', async () => {

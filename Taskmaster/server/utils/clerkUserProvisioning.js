@@ -1,6 +1,5 @@
 const { clerkClient } = require('@clerk/clerk-sdk-node');
 const { isClerkConfigured } = require('./clerkAuth');
-const { pinnedClerkOrganizationId } = require('./organizationAccess');
 const logger = require('./logger');
 
 const splitName = (name) => {
@@ -30,8 +29,8 @@ const findClerkUserByEmail = async (email) => {
   return list?.data?.[0] || null;
 };
 
-const ensureClerkOrgMembership = async (clerkUserId) => {
-  const orgId = pinnedClerkOrganizationId();
+/** `orgId` is the creating admin's own organization — never the env pin, which would cross organizations. */
+const ensureClerkOrgMembership = async (clerkUserId, orgId) => {
   if (!orgId || !clerkUserId) return { joined: false, reason: 'no org id' };
   try {
     const list = await clerkClient.users.getOrganizationMembershipList({
@@ -73,6 +72,7 @@ const provisionClerkUserForCoreKnotUser = async ({
   phone,
   plainPassword,
   dbUserId,
+  clerkOrganizationId,
 }) => {
   if (!isClerkConfigured()) {
     const err = new Error('Clerk is not configured');
@@ -133,7 +133,7 @@ const provisionClerkUserForCoreKnotUser = async ({
     clerkUser = await clerkClient.users.getUser(clerkUser.id);
   }
 
-  await ensureClerkOrgMembership(clerkUser.id);
+  await ensureClerkOrgMembership(clerkUser.id, clerkOrganizationId);
 
   return { clerkUserId: clerkUser.id, created };
 };

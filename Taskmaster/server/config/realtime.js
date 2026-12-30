@@ -1,7 +1,6 @@
 const { Server } = require('socket.io');
 const cookie = require('cookie');
 const jwt = require('jsonwebtoken');
-const { isAdminUser, isOpsUser } = require('../utils/departmentPermissions');
 const { COOKIE_NAME } = require('../utils/authCookie');
 const { isAllowedVercelPreviewOrigin, allowVercelPreviewOrigins } = require('../utils/vercelOrigins');
 const { loadAuthUser } = require('../utils/authUserLookup');
@@ -78,8 +77,6 @@ const initRealtime = (httpServer, corsAllowlist = new Set()) => {
       if (!user) return next(new Error('Unauthorized'));
 
       socket.userId = user._id.toString();
-      socket.isAdmin = isAdminUser(user);
-      socket.isOps = isOpsUser(user);
       next();
     } catch {
       next(new Error('Unauthorized'));
@@ -94,7 +91,7 @@ const initRealtime = (httpServer, corsAllowlist = new Set()) => {
     socket.on('join', async (channelName) => {
       if (typeof channelName !== 'string' || !channelName.trim()) return;
       const room = channelName.trim();
-      if (room.startsWith(`user-`) && room !== `user-${socket.userId}` && !socket.isAdmin && !socket.isOps) {
+      if (room.startsWith(`user-`) && room !== `user-${socket.userId}`) {
         return;
       }
       socket.join(room);
