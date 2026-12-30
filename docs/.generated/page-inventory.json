@@ -16,7 +16,7 @@
     "routes": [
       "/dashboard"
     ],
-    "lines": 361,
+    "lines": 352,
     "defaultExport": "Dashboard",
     "namedExports": [],
     "hooks": [
@@ -42,6 +42,7 @@
     "components": [
       "BrandedLoadingPanel",
       "DashboardTierLayout",
+      "HomeHeader",
       "OrgOnboardingChecklist"
     ]
   },
@@ -337,7 +338,7 @@
     "routes": [
       "/admin/users"
     ],
-    "lines": 565,
+    "lines": 566,
     "defaultExport": "AdminUsers",
     "namedExports": [],
     "hooks": [
@@ -493,7 +494,7 @@
     "routes": [
       "/admin/ops-hub"
     ],
-    "lines": 305,
+    "lines": 307,
     "defaultExport": "function",
     "namedExports": [],
     "hooks": [
@@ -1688,7 +1689,7 @@
     "routes": [
       "/management?tab=finance|announcements|documents|artists"
     ],
-    "lines": 21,
+    "lines": 23,
     "defaultExport": "function",
     "namedExports": [],
     "hooks": [],
@@ -2726,7 +2727,7 @@
   {
     "file": "Taskmaster/client/src/pages/settings/tabs/ProfileTab.jsx",
     "routes": [],
-    "lines": 503,
+    "lines": 518,
     "defaultExport": "function",
     "namedExports": [],
     "hooks": [
@@ -2780,6 +2781,96 @@
       "/api/auth/sessions/${jti}",
       "/api/auth/sessions/revoke-others"
     ],
+    "components": []
+  },
+  {
+    "file": "Taskmaster/client/src/pages/shows/BrandGuidesPanel.jsx",
+    "routes": [],
+    "lines": 88,
+    "defaultExport": "function",
+    "namedExports": [],
+    "hooks": [
+      "useEffect",
+      "useSaveShowBrandGuide",
+      "useShowBrandGuides",
+      "useState"
+    ],
+    "apis": [],
+    "components": []
+  },
+  {
+    "file": "Taskmaster/client/src/pages/shows/ShowDetail.jsx",
+    "routes": [],
+    "lines": 489,
+    "defaultExport": "function",
+    "namedExports": [],
+    "hooks": [
+      "useAddTechRiderVersion",
+      "useConfirm",
+      "useDeleteShow",
+      "useDisableLogisticsLink",
+      "useEffect",
+      "useIssueLogisticsLink",
+      "useSaveItinerary",
+      "useSaver",
+      "useShow",
+      "useShowsMeta",
+      "useState",
+      "useUpdateShow",
+      "useUpdateShowLogistics",
+      "useUpdateShowStep",
+      "useUserDirectory"
+    ],
+    "apis": [],
+    "components": []
+  },
+  {
+    "file": "Taskmaster/client/src/pages/shows/ShowLogisticsPublicPage.jsx",
+    "routes": [],
+    "lines": 148,
+    "defaultExport": "function",
+    "namedExports": [],
+    "hooks": [
+      "useEffect",
+      "useParams",
+      "useState"
+    ],
+    "apis": [],
+    "components": []
+  },
+  {
+    "file": "Taskmaster/client/src/pages/shows/ShowsPage.jsx",
+    "routes": [],
+    "lines": 192,
+    "defaultExport": "function",
+    "namedExports": [],
+    "hooks": [
+      "useCreateShow",
+      "useMemo",
+      "useShows",
+      "useState"
+    ],
+    "apis": [],
+    "components": []
+  },
+  {
+    "file": "Taskmaster/client/src/pages/shows/showLabels.js",
+    "routes": [],
+    "lines": 72,
+    "defaultExport": null,
+    "namedExports": [
+      "STATUS_LABELS",
+      "STATUS_BADGE",
+      "STEP_STATUS_LABELS",
+      "LOGISTICS_LABELS",
+      "POST_SHOW_LABELS",
+      "BRAND_LABELS",
+      "apiErrorMessage",
+      "toDateInput",
+      "formatMoney"
+    ],
+    "hooks": [],
+    "apis": [],
     "components": []
   },
   {

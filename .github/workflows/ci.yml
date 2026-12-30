@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [main, master, staging]
 
+# Runs on every push to main/staging and every PR into them. `Deploy Render` (production) and
+# `Deploy Render Staging` only fire after this workflow succeeds. Require the "CoreKnot check"
+# job in GitHub branch protection for main. Same gates locally: `npm run check`.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   NPM_VERSION: "11.13.0"
 
@@ -33,6 +40,17 @@ jobs:
         run: node scripts/check-locked-zones.mjs origin/main
       - name: Tenant bypass static suite
         run: node Taskmaster/server/scripts/runQaSuite3Static.js
+      - name: Security gate (auth, tenant isolation, Shows public link)
+        run: >-
+          npm test --workspace=coreknot-server --
+          tests/shows.integration.test.js
+          tests/newUserLoginFixes.test.js
+          tests/adminCreateUserClerkWarnings.test.js
+          tests/tenantIsolation.integration.test.js
+          tests/rejectClientTenantSpoof.test.js
+          tests/bypassTenantPolicy.test.js
+        env:
+          NODE_ENV: test
       - name: Jest
         run: npm test --workspace=coreknot-server -- --coverage
         env:
@@ -221,3 +239,23 @@ jobs:
         env:
           E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+
+  # Single required status for branch protection: green only when every gate above passed
+  # (optional E2E jobs that are skipped for lack of secrets do not block).
+  coreknot-check:
+    name: CoreKnot check
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [server-test, client-check, lighthouse-public, e2e-public, e2e-core-confidence, e2e-auth]
+    steps:
+      - name: All gates passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          failed=$(echo "$RESULTS" | jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key')
+          if [ -n "$failed" ]; then
+            echo "::error::Failed gates: $failed"
+            exit 1
+          fi
+          echo "All CoreKnot gates passed."

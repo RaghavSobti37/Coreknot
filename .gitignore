@@ -46,7 +46,9 @@ graphify-out/
 agentic_memory/
 *backups
 setup.cd
-.claude/
+.claude/*
+# Project skills are shared with the team (security / design / backend checks + coreknot-check).
+!.claude/skills/
 *.mmdb
 # Specify — ignore all except README + curated memory tree
 .specify/**

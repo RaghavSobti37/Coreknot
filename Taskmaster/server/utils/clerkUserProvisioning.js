@@ -133,9 +133,28 @@ const provisionClerkUserForCoreKnotUser = async ({
     clerkUser = await clerkClient.users.getUser(clerkUser.id);
   }
 
-  await ensureClerkOrgMembership(clerkUser.id);
+  const orgMembership = await ensureClerkOrgMembership(clerkUser.id);
 
-  return { clerkUserId: clerkUser.id, created };
+  return { clerkUserId: clerkUser.id, created, orgMembership };
+};
+
+/**
+ * Remove the Clerk login of a deleted CoreKnot user. Without this the person can still sign in
+ * through Clerk and `resolveUserFromClerkProfile` silently recreates their CoreKnot account.
+ * Best-effort: a missing Clerk user counts as success.
+ */
+const deleteClerkUser = async (clerkId) => {
+  if (!isClerkConfigured() || !clerkId) return { deleted: false, reason: 'not_configured_or_missing' };
+  try {
+    await clerkClient.users.deleteUser(clerkId);
+    return { deleted: true };
+  } catch (err) {
+    const status = err?.status || err?.statusCode;
+    if (status === 404) return { deleted: true, reason: 'already gone' };
+    const message = err?.errors?.[0]?.message || err?.message || 'Clerk delete failed';
+    logger.error('clerkUserProvisioning', 'deleteClerkUser failed', { clerkId, error: message });
+    return { deleted: false, reason: message };
+  }
 };
 
 /**
@@ -168,4 +187,5 @@ module.exports = {
   ensureClerkOrgMembership,
   provisionClerkUserForCoreKnotUser,
   syncClerkUserPassword,
+  deleteClerkUser,
 };

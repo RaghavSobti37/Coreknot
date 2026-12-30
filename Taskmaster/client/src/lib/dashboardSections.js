@@ -27,8 +27,8 @@ export const DASHBOARD_SECTIONS = [
   },
   {
     id: 'team-context',
-    title: 'Team & work context',
-    sectionLabel: 'TEAM AND WORK CONTEXT',
+    title: 'Your team',
+    sectionLabel: 'Your team',
     collapsible: false,
     defaultCollapsed: false,
   },
@@ -338,6 +338,40 @@ export function getWidgetGridStyle(el, sectionId, { mobile = false } = {}) {
     gridColumn: `${col} / span ${size}`,
     gridRow: row,
   };
+}
+
+/**
+ * Desktop grid placement that never leaves holes: widgets in each saved row keep their order
+ * and relative widths, and the spare columns are shared out (largest widget first) so the row
+ * spans the full width. Saved layouts are not changed — this is display-only.
+ * @returns {Map<string, {gridColumn: string, gridRow: number}>}
+ */
+export function fitRowsToGrid(widgets, maxCols) {
+  const rows = new Map();
+  for (const el of widgets) {
+    const row = Math.max(parseInt(el.row, 10) || 1, 1);
+    if (!rows.has(row)) rows.set(row, []);
+    rows.get(row).push(el);
+  }
+  const placement = new Map();
+  for (const [row, items] of [...rows.entries()].sort((a, b) => a[0] - b[0])) {
+    const sorted = [...items].sort((a, b) => (parseInt(a.col, 10) || 1) - (parseInt(b.col, 10) || 1));
+    const spans = sorted.map((el) => Math.min(Math.max(parseInt(el.size, 10) || 1, 1), maxCols));
+    let total = spans.reduce((n, v) => n + v, 0);
+    if (total > maxCols) {
+      // Overfull row (old saved layout): let CSS wrap it as before.
+      sorted.forEach((el, i) => placement.set(el.componentId, { gridColumn: `span ${spans[i]}`, gridRow: row }));
+      continue;
+    }
+    const byWidth = spans.map((v, i) => i).sort((a, b) => spans[b] - spans[a] || a - b);
+    for (let k = 0; total < maxCols; k += 1, total += 1) spans[byWidth[k % byWidth.length]] += 1;
+    let col = 1;
+    sorted.forEach((el, i) => {
+      placement.set(el.componentId, { gridColumn: `${col} / span ${spans[i]}`, gridRow: row });
+      col += spans[i];
+    });
+  }
+  return placement;
 }
 
 export function getSectionGridStyle(sectionId, { mobile = false } = {}) {

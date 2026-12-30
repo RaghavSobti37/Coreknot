@@ -36,6 +36,7 @@ const SERVICE_ALLOWLIST = new Set([
   'scimProvisioningService.js',
   'aisensyCampaignSyncService.js',
   'aisensyCampaignImportService.js',
+  'showAccessService.js', // public show logistics link resolves tenant by token hash
 ]);
 
 /** Controllers/middleware that bypass before tenant context exists or for break-glass ops. */

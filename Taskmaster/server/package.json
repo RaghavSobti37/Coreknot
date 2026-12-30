@@ -79,7 +79,8 @@
     "sync:aisensy-outcomes": "node scripts/syncAisensyCampaignOutcomes.js",
     "sync:aisensy-outcomes:prod": "node scripts/syncAisensyCampaignOutcomes.js --prod --execute",
     "export:leads": "node scripts/exportAllLeadsCsv.js",
-    "export:leads:prod": "node scripts/exportAllLeadsCsv.js --prod"
+    "export:leads:prod": "node scripts/exportAllLeadsCsv.js --prod",
+    "test:stress": "node scripts/jestRun.cjs --testPathIgnorePatterns=/node_modules/ --testPathPatterns=tests/stress"
   },
   "dependencies": {
     "@clerk/clerk-sdk-node": "^5.1.6",

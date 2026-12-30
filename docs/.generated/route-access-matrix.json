@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-29",
   "redirects": [
     {
       "from": "/relegends",
@@ -112,6 +112,10 @@
     {
       "from": "artists",
       "to": "/management?tab=artists"
+    },
+    {
+      "from": "shows",
+      "to": "/management?tab=shows"
     },
     {
       "from": "admin/security-audit",
@@ -443,6 +447,13 @@
       "featureKey": null
     },
     {
+      "path": "/management?tab=shows",
+      "pageKey": "shows",
+      "tab": "shows",
+      "legacyRedirectTo": null,
+      "featureKey": null
+    },
+    {
       "path": "/notes",
       "pageKey": "notes",
       "tab": null,
@@ -501,6 +512,13 @@
     {
       "path": "/settings",
       "pageKey": "settings",
+      "tab": null,
+      "legacyRedirectTo": null,
+      "featureKey": null
+    },
+    {
+      "path": "/shows",
+      "pageKey": "shows",
       "tab": null,
       "legacyRedirectTo": null,
       "featureKey": null

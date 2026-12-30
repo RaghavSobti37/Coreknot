@@ -28,13 +28,14 @@ export const HUB_CONFIG = {
   '/management': {
     label: 'Management',
     accessKey: 'management_hub',
-    childKeys: ['finance', 'announcements', 'org_documents', 'artists'],
+    childKeys: ['finance', 'announcements', 'org_documents', 'artists', 'shows'],
     defaultTab: 'finance',
     tabs: [
       { id: 'finance', label: 'Finance', key: 'finance' },
       { id: 'announcements', label: 'Announcements', key: 'announcements' },
       { id: 'documents', label: 'Documents', key: 'org_documents' },
       { id: 'artists', label: 'Artists', key: 'artists' },
+      { id: 'shows', label: 'Shows', key: 'shows' },
     ],
   },
   '/admin/console': {
@@ -268,6 +269,7 @@ const HUB_CHILD_PATHS = new Set([
   '/announcements',
   '/documents',
   '/artists',
+  '/shows',
   '/admin/users',
   '/admin/teams',
   '/admin/roles',
@@ -367,6 +369,7 @@ const LEGACY_PATH_ZONE = {
   '/finance': 'hubs',
   '/announcements': 'hubs',
   '/artists': 'hubs',
+  '/shows': 'hubs',
   '/admin/users': 'hubs',
   '/admin/teams': 'hubs',
   '/admin/exly-campaigns': 'hubs',
@@ -411,6 +414,7 @@ const HUB_TAB_PATHS = {
   announcements: '/announcements',
   documents: '/documents',
   artists: '/artists',
+  shows: '/shows',
 };
 
 function pagesFromPaths(paths) {
@@ -474,7 +478,7 @@ export function buildPagePermissionGroups() {
 function getHubPathForChildPath(path) {
   if (['/leads', '/followups', '/bookings'].includes(path)) return '/crm';
   if (['/equipment', '/contacts', '/subscriptions'].includes(path)) return '/office';
-  if (['/finance', '/announcements', '/documents', '/artists'].includes(path)) return '/management';
+  if (['/finance', '/announcements', '/documents', '/artists', '/shows'].includes(path)) return '/management';
   if (path.startsWith('/admin')) return '/admin/console';
   return null;
 }

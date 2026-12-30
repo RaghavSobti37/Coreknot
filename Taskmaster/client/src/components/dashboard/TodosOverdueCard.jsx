@@ -1,12 +1,13 @@
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { DashboardWidgetShell, DataLoading, CountBadge } from '../ui';
 import { LOADING_SHOW_PHRASE_DASHBOARD } from '../../lib/loadingDisplay';
 import { useWorkspaces } from '../../hooks/useTaskmasterQueries';
 import { resolveTaskWorkspaceColor } from '../../utils/workspaceColors';
 import { filterOverdueTasks, sortTasksByPriority } from '../../utils/dashboardTasks';
 import DashboardTaskRow from './DashboardTaskRow';
+import WidgetEmpty from './WidgetEmpty';
 
 const TodosOverdueCard = ({ tasks = [], projects = [], loading, onComplete, onOpenTodo, completingTaskId = null }) => {
   const navigate = useNavigate();
@@ -31,9 +32,11 @@ const TodosOverdueCard = ({ tasks = [], projects = [], loading, onComplete, onOp
         <button
           type="button"
           onClick={() => navigate('/todo')}
-          className="flex items-center gap-2 text-left text-red-700 dark:text-red-400 hover:opacity-80 transition-opacity"
+          className={`flex items-center gap-2 text-left hover:opacity-80 transition-opacity ${
+            overdueTasks.length ? 'text-[var(--color-semantic-danger)]' : ''
+          }`}
         >
-          Overdue Tasks
+          Overdue tasks{overdueTasks.length ? ` (${overdueTasks.length})` : ''}
         </button>
       }
       icon={AlertCircle}
@@ -42,7 +45,7 @@ const TodosOverdueCard = ({ tasks = [], projects = [], loading, onComplete, onOp
       <div className="overflow-y-auto custom-scrollbar flex-1 min-h-0">
         {loading && <DataLoading className="!py-3" showPhrase={LOADING_SHOW_PHRASE_DASHBOARD} />}
         {!loading && overdueTasks.length === 0 && (
-          <p className="tm-caption italic text-center py-4 text-green-600 dark:text-green-400">All caught up! No overdue tasks.</p>
+          <WidgetEmpty icon={CheckCircle2}>No overdue tasks.</WidgetEmpty>
         )}
         {!loading && overdueTasks.map((task) => (
           <DashboardTaskRow

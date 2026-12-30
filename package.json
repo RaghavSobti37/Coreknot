@@ -27,6 +27,8 @@
     "dev:server:stable": "npm run dev:stable --prefix Taskmaster/server",
     "dev:client": "npm run dev --prefix Taskmaster/client",
     "test": "npm test --prefix Taskmaster/server",
+    "check": "node scripts/coreknot-check.mjs",
+    "check:quick": "node scripts/coreknot-check.mjs --quick",
     "lint": "npm run lint --prefix Taskmaster/client",
     "build": "npm run build --prefix Taskmaster/client",
     "mobile:sync": "npm run mobile:sync --prefix Taskmaster/client",

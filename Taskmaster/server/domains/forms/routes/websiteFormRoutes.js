@@ -1,6 +1,8 @@
 const express = require('express');
 const { protect } = require('../../../middleware/authMiddleware');
 const asyncHandler = require('../../../middleware/asyncHandler');
+const { isAdminUser } = require('../../../utils/departmentPermissions');
+const { getMembership } = require('../../../services/tenantMembershipService');
 const {
   listForms,
   createForm,
@@ -13,13 +15,16 @@ const {
 
 const router = express.Router();
 
-function requireTenantAdmin(req, res, next) {
-  const role = req.user?.role;
-  if (!['admin', 'owner', 'org_admin', 'superadmin'].includes(role)) {
-    return res.status(403).json({ error: 'Admin access required' });
+/** Org admins only: admin department, org owner/admin membership, or a legacy admin role. */
+const requireTenantAdmin = asyncHandler(async (req, res, next) => {
+  if (isAdminUser(req.user)) return next();
+  if (['admin', 'owner', 'org_admin', 'superadmin'].includes(req.user?.role)) return next();
+  if (req.tenantId) {
+    const membership = await getMembership(req.user._id, req.tenantId);
+    if (membership && ['owner', 'admin'].includes(membership.role)) return next();
   }
-  return next();
-}
+  return res.status(403).json({ error: 'Admin access required' });
+});
 
 function apiBase(req) {
   const envBase = process.env.PUBLIC_API_BASE_URL || process.env.API_PUBLIC_URL;

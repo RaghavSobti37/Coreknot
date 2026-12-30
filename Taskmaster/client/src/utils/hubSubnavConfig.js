@@ -3,8 +3,7 @@ import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Mail, FileCode, Zap, Newspaper, Link2, KeyRound, Globe,
   UserPlus, Users, Phone, CalendarCheck, Building2, Monitor, Contact, CreditCard,
-  CircleDollarSign, Wallet, Megaphone, Music2, FolderArchive,
-} from 'lucide-react';
+  CircleDollarSign, Wallet, Megaphone, Music2, FolderArchive, Ticket } from 'lucide-react';
 
 /** Hub shell — module title + icon for merged toolbar (option D). */
 export const HUB_NAV_META = {
@@ -26,6 +25,7 @@ export const HUB_TAB_ICONS = {
   finance: Wallet,
   announcements: Megaphone,
   artists: Music2,
+  shows: Ticket,
 };
 
 /** Route-based subnav for /emails/*; CoreKnot redirects these pages to Auto-Mailer. */

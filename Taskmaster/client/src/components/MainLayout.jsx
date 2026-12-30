@@ -19,6 +19,7 @@ import { scheduleIdlePrefetch } from '../lib/navPrefetch';
 import { schedulePredictivePrefetch } from '../lib/predictivePrefetch';
 import { KeyboardShortcutsProvider } from '../contexts/KeyboardShortcutsContext';
 import OnboardingTour from './onboarding/OnboardingTour';
+import SectionIntro from './onboarding/SectionIntro';
 import { stripOrgPrefix } from '../lib/orgPaths';
 import { useActiveOrgSlug } from '../hooks/useOrgPath';
 import { createLazyWithRetry } from '../utils/lazyWithRetry';
@@ -101,6 +102,7 @@ const MainLayout = () => {
         <GChordHint />
       </Suspense>
       <OnboardingTour />
+      <SectionIntro />
       {attendancePromptReady && (
         <Suspense fallback={null}>
           <AttendancePromptModal />

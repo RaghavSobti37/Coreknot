@@ -2,10 +2,31 @@ const Tenant = require('../models/Tenant');
 const TenantMembership = require('../models/TenantMembership');
 const { hashSecret } = require('../utils/credentialEncryption');
 
+/**
+ * Client IP as resolved by Express (`trust proxy` = 1 → the address our edge proxy saw).
+ * Never read X-Forwarded-For directly: its first entry is client-controlled and would let
+ * anyone spoof an allow-listed IP.
+ */
 function clientIp(req) {
-  const fwd = req.headers['x-forwarded-for'];
-  if (typeof fwd === 'string' && fwd) return fwd.split(',')[0].trim();
-  return req.ip || '';
+  const ip = String(req?.ip || '');
+  return ip.startsWith('::ffff:') ? ip.slice(7) : ip;
+}
+
+/** New accounts get this long to enrol in 2FA when their org requires it (else: deadlock). */
+const MFA_ENROLLMENT_GRACE_MS = 7 * 24 * 60 * 60 * 1000;
+
+function accountCreatedAt(user) {
+  try {
+    return user?._id?.getTimestamp ? user._id.getTimestamp() : null;
+  } catch {
+    return null;
+  }
+}
+
+function isWithinMfaEnrollmentGrace(user, now = Date.now()) {
+  const created = accountCreatedAt(user);
+  if (!created) return false;
+  return now - created.getTime() < MFA_ENROLLMENT_GRACE_MS;
 }
 
 function ipInCidr(ip, cidr) {
@@ -58,6 +79,11 @@ async function assertLoginAllowed({ req, user, authMethod }) {
   }
 
   if (tenant.security?.mfaRequired && user.mfa?.enabled !== true) {
+    // A brand-new user cannot enable 2FA without first signing in. Let them in during the
+    // enrolment grace window; the auth payload carries mfaSetupRequired so the UI can nag.
+    if (isWithinMfaEnrollmentGrace(user)) {
+      return tenant;
+    }
     const err = new Error('MFA required by your organization — enable 2FA in Settings');
     err.status = 403;
     err.code = 'MFA_SETUP_REQUIRED';
@@ -77,9 +103,16 @@ function issueScimBearer() {
   return { token: raw, prefix: raw.slice(0, 12), hash: hashSecret(raw) };
 }
 
+function needsMfaEnrollment(tenant, user) {
+  return Boolean(tenant?.security?.mfaRequired) && user?.mfa?.enabled !== true;
+}
+
 module.exports = {
   clientIp,
   assertLoginAllowed,
+  needsMfaEnrollment,
+  isWithinMfaEnrollmentGrace,
+  MFA_ENROLLMENT_GRACE_MS,
   verifyScimBearer,
   issueScimBearer,
   resolvePrimaryTenantForUser,

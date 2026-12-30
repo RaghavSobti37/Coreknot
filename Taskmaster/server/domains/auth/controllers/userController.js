@@ -295,7 +295,17 @@ exports.deleteUser = async (req, res) => {
     }
 
     await User.findByIdAndDelete(req.params.id);
-    res.json({ message: 'User deleted successfully' });
+    let clerkCleanup = null;
+    if (targetUser.clerkId) {
+      const { deleteClerkUser } = require('../../../utils/clerkUserProvisioning');
+      clerkCleanup = await deleteClerkUser(targetUser.clerkId);
+    }
+    res.json({
+      message: 'User deleted successfully',
+      ...(clerkCleanup && !clerkCleanup.deleted
+        ? { warning: `Clerk login could not be removed (${clerkCleanup.reason}). Delete it in the Clerk dashboard so this person cannot sign back in.` }
+        : {}),
+    });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete user' });
   }
@@ -341,9 +351,20 @@ exports.createUserAdmin = async (req, res) => {
       mustChangePassword: true,
     });
 
+    // Membership now, not on first login: until it exists the new person can't be picked as a
+    // show manager or assignee (those checks read TenantMembership).
+    const { backfillMembershipFromUser } = require('../../../services/tenantMembershipService');
+    await backfillMembershipFromUser(user);
+
+    const warnings = [];
+    if (!isClerkConfigured() && process.env.NODE_ENV === 'production') {
+      // Sign-in on the web app goes through Clerk. Without CLERK_SECRET_KEY on this API no Clerk
+      // login is created, so the temporary password cannot work there.
+      warnings.push('Clerk is not configured on the API (CLERK_SECRET_KEY missing), so no sign-in account was created. Set the key on Render and recreate this user.');
+    }
     if (isClerkConfigured() && !isE2eTestUser(emailLower)) {
       try {
-        const { clerkUserId } = await provisionClerkUserForCoreKnotUser({
+        const { clerkUserId, orgMembership } = await provisionClerkUserForCoreKnotUser({
           email: emailLower,
           name: name.trim(),
           phone: phone || '',
@@ -352,6 +373,9 @@ exports.createUserAdmin = async (req, res) => {
         });
         user.clerkId = clerkUserId;
         await user.save();
+        if (orgMembership && orgMembership.joined === false && orgMembership.reason !== 'no org id') {
+          warnings.push(`Login created, but adding the user to the Clerk organization failed: ${orgMembership.reason}. Add them under Clerk → Organizations → Members.`);
+        }
       } catch (clerkErr) {
         await User.findByIdAndDelete(user._id);
         logger.error('User', 'createUserAdmin Clerk provisioning failed', {
@@ -377,6 +401,7 @@ exports.createUserAdmin = async (req, res) => {
         email: emailLower,
         temporaryPassword,
       },
+      ...(warnings.length ? { warnings } : {}),
     });
   } catch (err) {
     logger.error('User', 'createUserAdmin error', { error: err.message });

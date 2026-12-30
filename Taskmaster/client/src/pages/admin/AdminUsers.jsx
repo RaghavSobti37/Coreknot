@@ -158,8 +158,9 @@ const AdminUsers = () => {
     });
     if (!ok) return;
     try {
-      await deleteUserMutation.mutateAsync(userId);
+      const res = await deleteUserMutation.mutateAsync(userId);
       setSelectedUser(null);
+      if (res?.data?.warning) alert(res.data.warning);
     } catch (err) {
       alert(err.response?.data?.error || 'Failed to delete user');
     }
