@@ -240,13 +240,42 @@ jobs:
           E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
 
+  # Render installs only the server's production packages, so a missing dependency breaks the
+  # deploy even when every other job (full install) is green.
+  production-start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install like Render
+        run: bash scripts/render-build.sh api
+      - name: API starts and answers
+        working-directory: Taskmaster/server
+        env:
+          NODE_ENV: production
+          PORT: "5099"
+          JWT_SECRET: ci-start-check-only
+          MONGODB_URI_PROD: mongodb://127.0.0.1:1/none
+        run: |
+          node server.js > start.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -s -o /dev/null http://127.0.0.1:5099/api/health && echo "API is up" && exit 0
+            sleep 1
+          done
+          tail -50 start.log
+          exit 1
+
   # Single required status for branch protection: green only when every gate above passed
   # (optional E2E jobs that are skipped for lack of secrets do not block).
   coreknot-check:
     name: CoreKnot check
     runs-on: ubuntu-latest
     if: always()
-    needs: [server-test, client-check, lighthouse-public, e2e-public, e2e-core-confidence, e2e-auth]
+    needs: [server-test, production-start, client-check, lighthouse-public, e2e-public, e2e-core-confidence, e2e-auth]
     steps:
       - name: All gates passed
         env:
