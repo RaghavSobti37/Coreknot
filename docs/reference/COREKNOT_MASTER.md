@@ -190,7 +190,7 @@ Clerk org switcher stays **hidden**; org selection is app-level (not Clerk organ
 
 ## 3. Page catalog by domain
 
-_Total page files: 149. Each entry lists route, exports, hooks, components, and explicit API paths._
+_Total page files: 150. Each entry lists route, exports, hooks, components, and explicit API paths._
 
 
 ### Authentication & legal
@@ -1948,7 +1948,7 @@ _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskma
 | --- | --- |
 | **Route(s)** | _embedded tab / child route_ |
 | **Default export** | `function` |
-| **Lines** | 489 |
+| **Lines** | 493 |
 | **Hooks** | `useAddTechRiderVersion`, `useConfirm`, `useDeleteShow`, `useDisableLogisticsLink`, `useEffect`, `useIssueLogisticsLink`, `useSaveItinerary`, `useSaver`, `useShow`, `useShowsMeta`, `useState`, `useUpdateShow`, `useUpdateShowLogistics`, `useUpdateShowStep`, `useUserDirectory` |
 | **Data hooks** | `useAddTechRiderVersion` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useConfirm` → /api/contacts, /api/contacts/${editingContact._id}, /api/contacts/${id} · `useDeleteShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useDisableLogisticsLink` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useIssueLogisticsLink` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useSaveItinerary` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useShowsMeta` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUpdateShow` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUpdateShowLogistics` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUpdateShowStep` → /api/shows, /api/shows/${id}, /api/shows/${id}/itinerary · `useUserDirectory` → /api/admin/platform-settings, /api/assets, /api/contacts |
 
@@ -1971,6 +1971,15 @@ _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskma
 | **Default export** | `function` |
 | **Lines** | 148 |
 | **Hooks** | `useEffect`, `useParams`, `useState` |
+
+_No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
+#### `Taskmaster/client/src/pages/shows/ShowLogisticsPublicPage.test.jsx`
+
+| Field | Value |
+| --- | --- |
+| **Route(s)** | _embedded tab / child route_ |
+| **Default export** | `—` |
+| **Lines** | 31 |
 
 _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
 #### `Taskmaster/client/src/pages/shows/ShowsPage.jsx`

@@ -59,39 +59,41 @@ function useSaver() {
 function OverviewSection({ show, users }) {
   const update = useUpdateShow();
   const saver = useSaver();
-  const [d, setD] = useState({});
-  useEffect(() => {
-    setD({
-      title: show.title || '',
-      status: show.status,
-      brand: show.brand,
-      city: show.city || '',
-      venue: show.venue || '',
-      showDate: toDateInput(show.showDate),
-      manager: show.manager?._id || '',
-      promoterName: show.promoter?.name || '',
-      promoterCompany: show.promoter?.company || '',
-      promoterPhone: show.promoter?.phone || '',
-      promoterEmail: show.promoter?.email || '',
-      approverName: show.creativeApprover?.name || '',
-      approverContact: show.creativeApprover?.contact || '',
+  const [edits, setEdits] = useState({});
+  const d = {
+    title: show.title || '',
+    status: show.status,
+    brand: show.brand,
+    city: show.city || '',
+    venue: show.venue || '',
+    showDate: toDateInput(show.showDate),
+    manager: show.manager?._id || '',
+    promoterName: show.promoter?.name || '',
+    promoterCompany: show.promoter?.company || '',
+    promoterPhone: show.promoter?.phone || '',
+    promoterEmail: show.promoter?.email || '',
+    approverName: show.creativeApprover?.name || '',
+    approverContact: show.creativeApprover?.contact || '',
+    ...edits,
+  };
+  const set = (k) => (e) => setEdits((x) => ({ ...x, [k]: e.target.value }));
+  const save = () => saver.run(async () => {
+    await update.mutateAsync({
+      id: show._id,
+      data: {
+        title: d.title,
+        status: d.status,
+        brand: d.brand,
+        city: d.city,
+        venue: d.venue,
+        showDate: d.showDate || null,
+        manager: d.manager || null,
+        promoter: { name: d.promoterName, company: d.promoterCompany, phone: d.promoterPhone, email: d.promoterEmail },
+        creativeApprover: { name: d.approverName, contact: d.approverContact },
+      },
     });
-  }, [show]);
-  const set = (k) => (e) => setD((x) => ({ ...x, [k]: e.target.value }));
-  const save = () => saver.run(() => update.mutateAsync({
-    id: show._id,
-    data: {
-      title: d.title,
-      status: d.status,
-      brand: d.brand,
-      city: d.city,
-      venue: d.venue,
-      showDate: d.showDate || null,
-      manager: d.manager || null,
-      promoter: { name: d.promoterName, company: d.promoterCompany, phone: d.promoterPhone, email: d.promoterEmail },
-      creativeApprover: { name: d.approverName, contact: d.approverContact },
-    },
-  }));
+    setEdits({});
+  });
 
   return (
     <Section
@@ -140,21 +142,23 @@ function OverviewSection({ show, users }) {
 function CommercialsSection({ show, threshold }) {
   const update = useUpdateShow();
   const saver = useSaver();
-  const [d, setD] = useState({});
-  useEffect(() => {
-    setD({
-      fee: show.commercials?.fee ?? 0,
-      currency: show.commercials?.currency || 'INR',
-      amountReceived: show.commercials?.amountReceived ?? 0,
-      termSheetSigned: Boolean(show.commercials?.termSheetSigned),
-      lawyerLooped: Boolean(show.commercials?.lawyerLooped),
-      notes: show.commercials?.notes || '',
+  const [edits, setEdits] = useState({});
+  const d = {
+    fee: show.commercials?.fee ?? 0,
+    currency: show.commercials?.currency || 'INR',
+    amountReceived: show.commercials?.amountReceived ?? 0,
+    termSheetSigned: Boolean(show.commercials?.termSheetSigned),
+    lawyerLooped: Boolean(show.commercials?.lawyerLooped),
+    notes: show.commercials?.notes || '',
+    ...edits,
+  };
+  const save = () => saver.run(async () => {
+    await update.mutateAsync({
+      id: show._id,
+      data: { commercials: { ...d, fee: Number(d.fee) || 0, amountReceived: Number(d.amountReceived) || 0 } },
     });
-  }, [show]);
-  const save = () => saver.run(() => update.mutateAsync({
-    id: show._id,
-    data: { commercials: { ...d, fee: Number(d.fee) || 0, amountReceived: Number(d.amountReceived) || 0 } },
-  }));
+    setEdits({});
+  });
   const setVideoByte = (patch) => saver.run(() => update.mutateAsync({ id: show._id, data: { videoByte: patch } }));
   const pct = show.paymentPercent || 0;
   const unlocked = Boolean(show.videoByte?.unlocked);
@@ -166,26 +170,26 @@ function CommercialsSection({ show, threshold }) {
     >
       <SaveState {...saver} />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <Input label="Fee" type="number" min="0" value={d.fee ?? ''} onChange={(e) => setD((x) => ({ ...x, fee: e.target.value }))} />
-        <Input label="Received so far" type="number" min="0" value={d.amountReceived ?? ''} onChange={(e) => setD((x) => ({ ...x, amountReceived: e.target.value }))} />
+        <Input label="Fee" type="number" min="0" value={d.fee ?? ''} onChange={(e) => setEdits((x) => ({ ...x, fee: e.target.value }))} />
+        <Input label="Received so far" type="number" min="0" value={d.amountReceived ?? ''} onChange={(e) => setEdits((x) => ({ ...x, amountReceived: e.target.value }))} />
         <div className="space-y-1">
           <label htmlFor="show-currency" className={labelClass}>Currency</label>
-          <select id="show-currency" className={selectClass} value={d.currency || 'INR'} onChange={(e) => setD((x) => ({ ...x, currency: e.target.value }))}>
+          <select id="show-currency" className={selectClass} value={d.currency || 'INR'} onChange={(e) => setEdits((x) => ({ ...x, currency: e.target.value }))}>
             {['INR', 'USD', 'EUR', 'GBP', 'AED'].map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
       </div>
       <div className="flex flex-wrap gap-4 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={Boolean(d.termSheetSigned)} onChange={(e) => setD((x) => ({ ...x, termSheetSigned: e.target.checked }))} />
+          <input type="checkbox" checked={Boolean(d.termSheetSigned)} onChange={(e) => setEdits((x) => ({ ...x, termSheetSigned: e.target.checked }))} />
           Term sheet signed
         </label>
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={Boolean(d.lawyerLooped)} onChange={(e) => setD((x) => ({ ...x, lawyerLooped: e.target.checked }))} />
+          <input type="checkbox" checked={Boolean(d.lawyerLooped)} onChange={(e) => setEdits((x) => ({ ...x, lawyerLooped: e.target.checked }))} />
           Lawyer looped in on term sheet
         </label>
       </div>
-      <Input label="Notes" multiline rows={2} value={d.notes || ''} onChange={(e) => setD((x) => ({ ...x, notes: e.target.value }))} maxLength={4000} />
+      <Input label="Notes" multiline rows={2} value={d.notes || ''} onChange={(e) => setEdits((x) => ({ ...x, notes: e.target.value }))} maxLength={4000} />
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
           <span>Paid {formatMoney(show.commercials?.amountReceived, show.commercials?.currency)} of {formatMoney(show.commercials?.fee, show.commercials?.currency)}</span>
@@ -265,8 +269,8 @@ function LogisticsSection({ show, fieldKeys }) {
   const saver = useSaver();
   const [link, setLink] = useState('');
   const [copied, setCopied] = useState(false);
-  const [fields, setFields] = useState({});
-  useEffect(() => setFields({ ...(show.logistics?.fields || {}) }), [show]);
+  const [edits, setEdits] = useState({}); // only what this person typed, so a save never overwrites others
+  const fields = { ...show.logistics?.fields, ...edits };
 
   const createLink = () => saver.run(async () => {
     const res = await issue.mutateAsync({ id: show._id });
@@ -318,10 +322,10 @@ function LogisticsSection({ show, fieldKeys }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {fieldKeys.map((f) => (
           <Input key={f} label={LOGISTICS_LABELS[f] || f} multiline rows={2} value={fields[f] || ''} maxLength={4000}
-            onChange={(e) => setFields((x) => ({ ...x, [f]: e.target.value }))} />
+            onChange={(e) => setEdits((x) => ({ ...x, [f]: e.target.value }))} />
         ))}
       </div>
-      <Button size="sm" onClick={() => saver.run(() => updateLogistics.mutateAsync({ id: show._id, fields }))} disabled={updateLogistics.isPending} className="gap-1">
+      <Button size="sm" onClick={() => saver.run(async () => { await updateLogistics.mutateAsync({ id: show._id, fields: edits }); setEdits({}); })} disabled={updateLogistics.isPending || !Object.keys(edits).length} className="gap-1">
         <Save size={14} /> Save logistics
       </Button>
       <div>
@@ -391,7 +395,7 @@ function ItinerarySection({ show }) {
   const saveItinerary = useSaveItinerary();
   const saver = useSaver();
   const [items, setItems] = useState([]);
-  useEffect(() => setItems((show.itinerary || []).map((it) => ({ ...EMPTY_ITEM, ...it, date: toDateInput(it.date) }))), [show]);
+  useEffect(() => setItems((show.itinerary || []).map((it) => ({ ...EMPTY_ITEM, ...it, date: toDateInput(it.date) }))), [show.itinerary]);
   const setItem = (i, k) => (e) => setItems((xs) => xs.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
 
   return (

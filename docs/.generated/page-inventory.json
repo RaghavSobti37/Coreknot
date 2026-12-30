@@ -2805,7 +2805,7 @@
   {
     "file": "Taskmaster/client/src/pages/shows/ShowDetail.jsx",
     "routes": [],
-    "lines": 489,
+    "lines": 493,
     "defaultExport": "function",
     "namedExports": [],
     "hooks": [
@@ -2839,6 +2839,16 @@
       "useParams",
       "useState"
     ],
+    "apis": [],
+    "components": []
+  },
+  {
+    "file": "Taskmaster/client/src/pages/shows/ShowLogisticsPublicPage.test.jsx",
+    "routes": [],
+    "lines": 31,
+    "defaultExport": null,
+    "namedExports": [],
+    "hooks": [],
     "apis": [],
     "components": []
   },

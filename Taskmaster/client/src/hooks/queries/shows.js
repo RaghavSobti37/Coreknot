@@ -26,20 +26,21 @@ export const useShow = (id) => useQuery({
 });
 
 /** Every write returns the fresh show (or part of it) — refresh list + detail. */
-function useShowWrite(mutationFn) {
+function useShowWrite(mutationFn, { waitForRefresh = true } = {}) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    onSuccess: (_data, vars) => {
-      queryClient.invalidateQueries({ queryKey: SHOWS_KEY });
-      if (vars?.id) queryClient.invalidateQueries({ queryKey: showKey(vars.id) });
+    // SHOWS_KEY also covers the detail query. Waiting means a save finishes once the screen has fresh data.
+    onSuccess: () => {
+      const refresh = queryClient.invalidateQueries({ queryKey: SHOWS_KEY });
+      return waitForRefresh ? refresh : undefined;
     },
   });
 }
 
 export const useCreateShow = () => useShowWrite(async ({ data }) => (await axios.post('/api/shows', data)).data);
 export const useUpdateShow = () => useShowWrite(async ({ id, data }) => (await axios.patch(`/api/shows/${id}`, data)).data);
-export const useDeleteShow = () => useShowWrite(async ({ id }) => (await axios.delete(`/api/shows/${id}`)).data);
+export const useDeleteShow = () => useShowWrite(async ({ id }) => (await axios.delete(`/api/shows/${id}`)).data, { waitForRefresh: false });
 export const useUpdateShowStep = () => useShowWrite(
   async ({ id, stepKey, data }) => (await axios.patch(`/api/shows/${id}/steps/${stepKey}`, data)).data,
 );
