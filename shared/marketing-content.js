@@ -19,119 +19,81 @@ export const brand = {
   pwaDescription: 'Project management, CRM, and team workspace for modern operations.',
   parentOrg: 'The Shakti Collective',
   copyrightYear: 2026,
-  supportEmail: 'helloworld@theshakticollective',
+  supportEmail: 'helloworld@theshakticollective.in',
   siteUrl: 'https://tsccoreknot.com/',
 };
 
 export const landingNavLinks = [
-  { label: 'Features', href: '#features' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Resources', href: '#resources' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'About', href: '#about' },
+  { label: 'How it works', href: '#features' },
+  { label: 'What’s included', href: '#included' },
+  { label: 'Download', href: '#desktop-download' },
 ];
 
 export const landingHero = {
-  eyebrow: 'Introducing CoreKnot Workspace',
-  title: 'Unify Your Projects, Team & Campaigns',
+  title: 'Every project and every show, in one place',
   description:
-    'The all-in-one workspace for modern teams — manage projects, nurture client relationships, run email campaigns, and keep everyone aligned without switching tools.',
-  desktopDownloadUrl: [
-    'https://github.com',
-    ['Raghav', 'Sobti37'].join(''),
-    'Coreknot',
-    'releases',
-    'download',
-    'v1.0.8-beta.3',
-    'CoreKnot-Beta-win-x64.exe',
-  ].join('/'),
-  desktopDownloadCta: 'Download CoreKnot Beta',
-  trustBadges: [
-    { label: 'No credit card required', icon: 'CreditCard' },
-    { label: 'Secure & role-based access', icon: 'Shield' },
-    { label: 'Built for growing teams', icon: 'Users' },
-  ],
-  ctaPrimary: 'Get Started Free',
-  ctaSecondary: 'Continue as Guest',
-  ctaTertiary: 'Book a Demo',
+    'Tasks, boards, show logistics, approvals and attendance in one workspace. Nobody has to ask where the hotel booking is.',
+  ctaPrimary: 'Get started free',
+  ctaSecondary: 'Try it as a guest',
+  note: 'No credit card required.',
 };
 
-export const landingSections = {
-  features: {
-    title: 'Purpose-Built for Modern Operations',
-    description:
-      'Everything your team needs to plan, execute, and grow — coordinated in one secure workspace.',
-  },
-  metrics: {
-    headline: 'Trusted by teams that get things done',
-    stats: [
-      { value: '500+', label: 'Active Teams' },
-      { value: '10K+', label: 'Projects Managed' },
-      { value: '98%', label: 'Customer Satisfaction' },
-    ],
-  },
-  testimonials: {
-    title: 'Loved by Teams, Proven by Results',
-    items: [
-      {
-        quote:
-          'CoreKnot replaced four separate tools for us. Our project delivery time dropped by 30% in the first quarter.',
-        name: 'Sarah Chen',
-        role: 'Operations Director',
-        initials: 'SC',
-      },
-      {
-        quote:
-          'The CRM pipeline and email campaigns in one place changed how we follow up with clients. Nothing falls through the cracks anymore.',
-        name: 'Marcus Rivera',
-        role: 'Head of Growth',
-        initials: 'MR',
-      },
-      {
-        quote:
-          'Finally a workspace that our whole team actually uses. Onboarding was smooth and the calendar sync just works.',
-        name: 'Priya Sharma',
-        role: 'Project Lead',
-        initials: 'PS',
-      },
-    ],
-  },
-  finalCta: {
-    title: 'Ready to simplify your workflow?',
-    description: 'Start your free account today. No credit card required.',
-    ctaPrimary: 'Get Started Free',
-    ctaSecondary: 'Continue as Guest',
-    ctaTertiary: 'Book a Demo',
-  },
-};
-
-/** Public landing feature grid — outcome-first copy */
-export const landingFeaturePillars = [
+/** Landing scroll story. `clip` names a file in client/src/assets/landing. */
+export const landingChapters = [
   {
-    icon: 'Briefcase',
-    title: 'Projects & Tasks',
-    description:
-      'Track priorities, assignees, and review stages on high-density boards built for fast-moving teams.',
+    clip: 'todo',
+    title: 'Tick it off',
+    description: 'If a task needs a review, it goes to the reviewer instead of closing.',
   },
   {
-    icon: 'Users',
-    title: 'CRM Pipeline',
-    description:
-      'Import leads, manage client status, schedule follow-ups, and keep CRM data in sync with your workflows.',
+    clip: 'projects',
+    title: 'Projects are boards',
+    description: 'Drag a card to change its status. The whole team sees the move.',
   },
   {
-    icon: 'Mail',
-    title: 'Email Campaigns',
-    description:
-      'Design newsletters, send via secure SMTP or Resend, and review opens, clicks, and delivery metrics.',
+    clip: 'shows',
+    title: 'Every show runs on the same 9 steps',
+    description: 'Each step has an owner, from commercials to post-show reels.',
   },
   {
-    icon: 'Calendar',
-    title: 'Team Calendar',
-    description:
-      'Align deadlines and schedules with local calendar entries and optional Google Calendar sync.',
+    clip: 'logistics',
+    title: 'One link for the artist and promoter',
+    description: 'They fill in travel and hotel without a login. You see every change.',
+  },
+  {
+    clip: 'payments',
+    title: 'Half the fee in? The video byte unlocks',
+    description: 'Fee, advance and term sheet are tracked on the show itself.',
+  },
+  {
+    clip: 'inbox',
+    title: 'Approvals land in your inbox',
+    description: 'Approve or send back without opening another page.',
+  },
+  {
+    clip: 'attendance',
+    title: 'Check in with one tap',
+    description: 'From the office or from home.',
   },
 ];
+
+export const landingIncluded = {
+  title: 'Also in the workspace',
+  items: [
+    { title: 'CRM', description: 'Import leads, assign them and schedule the next follow-up.' },
+    { title: 'Email campaigns', description: 'Send newsletters and see opens and clicks.' },
+    { title: 'Calendar', description: 'Deadlines and events, with optional Google Calendar sync.' },
+    { title: 'Notes', description: 'Headings, lists and checklists that save as you type.' },
+    { title: 'Finance documents', description: 'Invoices and reimbursements filed by project.' },
+    { title: 'Roles', description: 'Admins choose which pages each person can open.' },
+  ],
+};
+
+export const landingFinalCta = {
+  title: 'Bring your next project in',
+  description: 'Create your organization, or look around the sample workspace first.',
+  demo: 'Book a demo',
+};
 
 export const loginCopy = {
   subtitle: 'Projects, CRM, attendance, and team ops — your org only.',

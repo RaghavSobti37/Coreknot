@@ -62,20 +62,24 @@
       "/",
       "/landing"
     ],
-    "lines": 517,
+    "lines": 287,
     "defaultExport": "function",
     "namedExports": [
       "DESKTOP_BETA_INSTALLERS"
     ],
     "hooks": [
       "useAuth",
-      "useState"
+      "useReducedMotion",
+      "useRef",
+      "useScroll",
+      "useState",
+      "useTransform"
     ],
     "apis": [],
     "components": [
       "BootScreen",
       "BrandLogo",
-      "LandingDashboardPreview",
+      "ProductClip",
       "WithClerkWhenConfigured"
     ]
   },

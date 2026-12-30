@@ -1,7 +1,7 @@
 # CoreKnot — Master Reference
 
 > **Canonical product bible.** Every routed page, APIs, hooks, exports, and access rules.  
-> **Product:** CoreKnot · **Repo:** `coreknot/Taskmaster` · **Version:** 1.0.8-beta.3 · **Compiled:** 2026-12-29
+> **Product:** CoreKnot · **Repo:** `coreknot/Taskmaster` · **Version:** 1.0.8-beta.3 · **Compiled:** 2026-12-30
 
 ---
 
@@ -304,11 +304,11 @@ _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskma
 | --- | --- |
 | **Route(s)** | /, /landing |
 | **Default export** | `function` |
-| **Lines** | 517 |
+| **Lines** | 287 |
 | **Named exports** | `DESKTOP_BETA_INSTALLERS` |
-| **Hooks** | `useAuth`, `useState` |
+| **Hooks** | `useAuth`, `useReducedMotion`, `useRef`, `useScroll`, `useState`, `useTransform` |
 | **Data hooks** | `useAuth` → /api/artists/${artistId}, /api/artists/${artistId}/claim, /api/artists/${artistId}/members |
-| **Key components** | `BootScreen`, `BrandLogo`, `LandingDashboardPreview`, `WithClerkWhenConfigured` |
+| **Key components** | `BootScreen`, `BrandLogo`, `ProductClip`, `WithClerkWhenConfigured` |
 
 _No direct `/api/...` string literals — data via shared hooks (e.g. `useTaskmasterQueries`) or parent hub._
 #### `Taskmaster/client/src/pages/legal/PrivacyPolicy.jsx`
