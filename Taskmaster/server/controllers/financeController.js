@@ -20,6 +20,7 @@ const { parseDocument } = require('../utils/documentParser');
 const { getOcrMaxBytes, shouldRunOcr } = require('../utils/financeOcrLimits');
 const { getTenantId } = require('../utils/tenantContext');
 const { tenantIdFilter } = require('../utils/mongoId');
+const { escapeRegExp } = require('../utils/sanitizer');
 
 const populateFinanceDoc = (id) =>
   FinanceDocument.findById(id)
@@ -291,7 +292,7 @@ const getDocuments = async (req, res) => {
     }
 
     if (searchQuery) {
-      const regex = new RegExp(searchQuery, 'i');
+      const regex = new RegExp(escapeRegExp(String(searchQuery)), 'i');
       const searchOr = [
         { title: regex },
         { referenceNumber: regex },
