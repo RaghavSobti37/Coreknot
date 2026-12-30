@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const OrgAccount = require('../models/OrgAccount');
+const { escapeRegExp } = require('../utils/sanitizer');
 
 const populateFields = (query) =>
   query
@@ -51,10 +52,10 @@ const buildListFilter = (query) => {
     filter.status = query.status;
   }
   if (query.platform) {
-    filter.platform = new RegExp(query.platform.trim(), 'i');
+    filter.platform = new RegExp(escapeRegExp(query.platform.trim()), 'i');
   }
   if (query.search) {
-    const term = query.search.trim();
+    const term = escapeRegExp(query.search.trim());
     if (term) {
       filter.$or = [
         { label: new RegExp(term, 'i') },

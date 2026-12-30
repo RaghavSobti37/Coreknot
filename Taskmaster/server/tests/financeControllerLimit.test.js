@@ -44,4 +44,12 @@ describe('financeController list limits', () => {
     const idPipeline = FinanceDocument.aggregate.mock.calls[1][0];
     expect(idPipeline).toContainEqual({ $limit: 100 });
   });
+
+  it('searches for special characters as plain text', async () => {
+    FinanceDocument.aggregate.mockResolvedValue([]);
+    const res = { json: jest.fn(), status: jest.fn().mockReturnThis() };
+    await getDocuments({ query: { searchQuery: 'C++ (' } }, res);
+    expect(res.status).not.toHaveBeenCalled();
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ success: true }));
+  });
 });
